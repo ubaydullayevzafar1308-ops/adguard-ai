@@ -1,0 +1,22 @@
+{
+  "query": "mikroqarz onlayn",
+  "number_of_results": 0,
+  "results": [
+    {"url": "https://www.Tezpul.uz/kredit?utm_source=searx&id=5", "title": "Mikroqarz onlayn", "content": "...", "engine": "duckduckgo"},
+    {"url": "https://lex.uz/docs/123", "title": "Qonun", "engine": "google"},
+    {"url": "https://uz.wikipedia.org/wiki/Kredit", "title": "Kredit", "engine": "wikipedia"},
+    {"url": "https://t.me/tezpul_bot", "title": "bot", "engine": "bing"},
+    {"url": "https://www.instagram.com/tezpul/", "title": "insta", "engine": "bing"},
+    {"url": "https://kun.uz/news/2026/12/01/kredit", "title": "news", "engine": "google"},
+    {"url": "https://tezpul.uz/kredit?id=5", "title": "dup after normalization", "engine": "brave"},
+    {"url": "https://mikroqarz.example.uz/files/oferta.pdf", "title": "pdf", "engine": "brave"},
+    {"url": "ftp://files.uz/x", "title": "ftp", "engine": "brave"},
+    {"title": "no url"},
+    {"url": "https://nasiya-market.uz/", "title": "Nasiya", "engine": "duckduckgo"}
+  ],
+  "answers": [],
+  "corrections": [],
+  "infoboxes": [],
+  "suggestions": ["mikroqarz olish"],
+  "unresponsive_engines": [["google", "timeout"]]
+}

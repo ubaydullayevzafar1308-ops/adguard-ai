@@ -1,0 +1,6 @@
+# Крупные банки Узбекистана (проверено: отвечают на честный User-Agent и отдают ссылки в HTML без JS)
+hamkorbank.uz
+ipotekabank.uz
+sqb.uz
+trastbank.uz
+ofb.uz

@@ -1,0 +1,39 @@
+.vscode/*
+!.vscode/extensions.json
+node_modules/
+backend/app/frontend/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# tg_snowball crawler database
+/data/
+
+# Local secrets (frontend/.env holds only localhost URLs and is kept)
+.env
+!frontend/.env
+
+# Python virtualenvs
+.venv/
+crawler/.venv/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Collected evidence: screenshots, media, downloaded pages
+/screenshots/
+/evidence/
+evidence-*.html
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.webm
+*.ogg
+*.oga
+*.mp3

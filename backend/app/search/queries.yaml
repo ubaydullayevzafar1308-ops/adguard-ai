@@ -1,0 +1,46 @@
+# Search queries for SearXNG (task search_queries, every 6 hours).
+# lang: language passed to SearXNG (ru | uz | all).
+# TODO: generate queries with the LLM (app/ai) from fresh ads and findings.
+
+queries:
+  # ru
+  - {q: "займ онлайн без справок узбекистан", lang: ru}
+  - {q: "микрозайм на карту узбекистан", lang: ru}
+  - {q: "кредит без отказа ташкент", lang: ru}
+  - {q: "рассрочка без первого взноса ташкент", lang: ru}
+  - {q: "рассрочка 0% узбекистан", lang: ru}
+  - {q: "кредит наличными узбекистан онлайн заявка", lang: ru}
+  - {q: "микрозайм онлайн за 15 минут ташкент", lang: ru}
+  - {q: "займ без проверки кредитной истории узбекистан", lang: ru}
+  - {q: "кредит на карту humo uzcard узбекистан", lang: ru}
+  - {q: "автокредит без первоначального взноса узбекистан", lang: ru}
+  - {q: "деньги в долг срочно ташкент", lang: ru}
+  - {q: "одобрение 100% займ узбекистан", lang: ru}
+  - {q: "микрокредит онлайн узбекистан", lang: ru}
+  - {q: "товары в рассрочку без переплат ташкент", lang: ru}
+  - {q: "инвестиции гарантированный доход узбекистан", lang: ru}
+  - {q: "ипотека узбекистан ставка от", lang: ru}
+  - {q: "кредитная карта узбекистан льготный период", lang: ru}
+  - {q: "акция кредит банк узбекистан", lang: ru}
+  # uz (Latin)
+  - {q: "kredit tez", lang: uz}
+  - {q: "qarz beramiz", lang: uz}
+  - {q: "mikroqarz onlayn", lang: uz}
+  - {q: "nasiyaga telefon", lang: uz}
+  - {q: "muddatli to'lov boshlang'ich to'lovsiz", lang: uz}
+  - {q: "foizsiz kredit", lang: uz}
+  - {q: "onlayn kredit kartaga", lang: uz}
+  - {q: "mikrozaym onlayn ariza", lang: uz}
+  - {q: "kredit olish ma'lumotnomasiz", lang: uz}
+  - {q: "avtokredit boshlang'ich to'lovsiz", lang: uz}
+  - {q: "nasiya savdo 0%", lang: uz}
+  - {q: "tez pul kartaga 5 daqiqada", lang: uz}
+  - {q: "kafolatlangan daromad investitsiya", lang: uz}
+  - {q: "ipoteka krediti yillik foiz", lang: uz}
+  - {q: "mikrokredit olish onlayn", lang: uz}
+  - {q: "kredit karta uzcard humo onlayn", lang: uz}
+  # uz (Cyrillic)
+  - {q: "микроқарз онлайн", lang: uz}
+  - {q: "насияга телефон", lang: uz}
+  - {q: "фоизсиз кредит", lang: uz}
+  - {q: "муддатли тўлов", lang: uz}
