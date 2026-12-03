@@ -211,7 +211,7 @@ async def test_new_rule_set_changes_new_scores_old_signals_keep_version(
 async def test_rule_set_cache_by_version(db_session, rule_set) -> None:  # type: ignore[no-untyped-def]
     a = await service.load_rule_set(db_session)
     b = await service.load_rule_set(db_session)
-    assert a is b and a.version == rule_set and len(a.rules) == 11
+    assert a is b and a.version == rule_set and len(a.rules) == 12
     service.clear_rule_set_cache()
     assert await service.load_rule_set(db_session) is not a
 

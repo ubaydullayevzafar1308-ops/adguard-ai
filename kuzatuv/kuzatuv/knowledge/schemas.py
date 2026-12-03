@@ -23,6 +23,8 @@ FEATURES: tuple[str, ...] = (
     # сверх таблицы 7.4: реклама темы от организации не из списка проверенных
     "not_in_registry",
     "foreign_price",
+    # рассрочка «без процентов» (требование заказчика)
+    "zero_installment",
 )
 RULE_STATUSES: tuple[str, ...] = ("draft", "review", "active", "retired")
 TERM_LANGS: tuple[str, ...] = ("uz_lat", "uz_cyr", "ru")
@@ -494,6 +496,9 @@ class OrgMember(BaseModel):
     note: str | None = Field(None, max_length=300)
     #: телефоны из официального реестра: принимаются номерами, хранятся только HMAC
     phones: list[str] = Field(default_factory=list, max_length=100)
+    #: те же официальные номера для просмотра инспектором (контакты организации, не человека)
+    contacts: list[str] = Field(default_factory=list, max_length=100)
+    inn: str | None = Field(None, pattern=r"^\d{9}$")
     #: подтверждённые каналы организации (username без @)
     channels: list[str] = Field(default_factory=list, max_length=100)
 

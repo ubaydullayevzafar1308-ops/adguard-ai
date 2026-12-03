@@ -482,3 +482,22 @@ def test_registry_checks_phone_not_only_name() -> None:
     assert score("NAMUNA TRAVEL — УМРА 995$. Тел 90 000 00 11") == 0  # телефон из реестра
     assert score("NAMUNA TRAVEL — УМРА 995$. Тел +998 94 000 00 26", "real") == 0  # подтверждённый канал
     assert score("Spark sotiladi 7500$, tel 90 000 00 11") == 0  # цена в валюте сама по себе балл не повышает
+
+
+@pytest.mark.parametrize(
+    ("text", "hit"),
+    [
+        ("Texnikani foizsiz nasiyaga xarid qiling", True),
+        ("0% ustama, 9 oy muddatli toʻlov", True),
+        ("Рассрочка до 30 дней без переплат", True),
+        ("Фоизсиз бўлиб тўлаб олинг", True),
+        ("Рассрочка на 12 месяцев, скидки до 90%", False),
+        ("Рассрочка, 0% первоначальный взнос", False),
+        ("«Фоизсиз» насияда яширин устама бор", False),  # статья, а не реклама
+    ],
+)
+def test_zero_installment(text: str, hit: bool) -> None:
+    from kuzatuv.classificator.scoring import Rule, _zero_installment, text_segment
+
+    rule = Rule(id=1, code="zero_installment", feature="zero_installment", weight=60, params={})
+    assert (_zero_installment(rule, [text_segment(text)]) is not None) is hit

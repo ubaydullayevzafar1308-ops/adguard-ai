@@ -38,6 +38,7 @@ FEATURES = (
     "supplement_discount",
     "not_in_registry",
     "foreign_price",
+    "zero_installment",
 )
 
 #: rapidfuzz ``partial_ratio`` для нечёткого совпадения термина (7.4: ``partial_ratio ≥ 90``); правило может
@@ -138,6 +139,25 @@ RATE_CONTEXT_RE = re.compile(
 OBFUSCATION_NEEDS = frozenset({"forbidden_topic", "promise", "blocked_domain"})
 #: цена в валюте: у частных объявлений («Spark 7500$») это не нарушение, поэтому тоже только вместе с другим риском
 FOREIGN_PRICE_NEEDS = OBFUSCATION_NEEDS | {"not_in_registry", "credit_no_warning", "supplement_discount"}
+#: «рассрочка без процентов»: слова о рассрочке рядом с обещанием, что переплаты нет
+_APOS = "['ʻ’`‘ʼ]"
+_INSTALLMENT = (
+    rf"рассроч\w*|muddatli\s+to{_APOS}?lov\w*|муддатли\s+т[ўу]лов\w*|bo{_APOS}?lib\s+to{_APOS}?la\w*"
+    r"|б[ўу]либ\s+т[ўу]ла\w*|nasiya\w*|насия\w*"
+)
+#: «0% первоначальный взнос» — это про взнос, а не про проценты
+_ZERO = (
+    r"foizsiz\w*|фоизсиз\w*|без\s+процент\w*|без\s+переплат\w*|ustamasiz\w*|устамасиз\w*"
+    r"|(?<![\d.,])0\s?%(?!\s*(?:boshlan|бошлан|первонач|аванс))"
+)
+ZERO_INSTALLMENT_RE = re.compile(
+    rf"\b(?:{_INSTALLMENT})[\s\S]{{0,120}}?(?:{_ZERO})|(?:{_ZERO})[\s\S]{{0,120}}?\b(?:{_INSTALLMENT})", re.IGNORECASE
+)
+#: статья о скрытых наценках или штрафах за такую рекламу: сама по себе не реклама
+INSTALLMENT_NEWS_RE = re.compile(
+    r"yashirin\s+ustama|яширин\s+устама|скрыт\w+\s+(?:наценк|переплат)|jarima|жарима|штраф|ogohlantir|огоҳлантир",
+    re.IGNORECASE,
+)
 FOREIGN_CURRENCY_RE = re.compile(r"[$€₽]|usd|eur|dollar|доллар|руб|rubl|[yу]\.\s?[eе]\.", re.IGNORECASE)
 
 # --------------------------------------------------------------------------- набор правил
@@ -823,6 +843,18 @@ def _foreign_price(rule: Rule, ex: Extracted) -> dict[str, Any] | None:
     return _feature(rule, found) if found else None
 
 
+def _zero_installment(rule: Rule, segs: Sequence[Segment]) -> dict[str, Any] | None:
+    """Реклама рассрочки «без процентов»: наценка обычно спрятана в цене, поэтому покупателя вводят в заблуждение."""
+    if INSTALLMENT_NEWS_RE.search(segs[0].nt.original):
+        return None
+    found = [
+        seg.make_match(m.start(), m.end(), kind="zero_installment")
+        for seg in segs
+        for m in ZERO_INSTALLMENT_RE.finditer(seg.nt.original)
+    ]
+    return _feature(rule, found) if found else None
+
+
 def _obfuscation(rule: Rule, segs: Sequence[Segment]) -> dict[str, Any] | None:
     # только текст поста: OCR сам по себе путает алфавиты, это не маскировка автора
     seg = segs[0]
@@ -939,6 +971,8 @@ def evaluate_rule(
         return _not_in_registry(rule, rs, segs, inp, ex)
     if f == "foreign_price":
         return _foreign_price(rule, ex)
+    if f == "zero_installment":
+        return _zero_installment(rule, segs)
     if f == "obfuscation":
         return _obfuscation(rule, segs)
     if f == "blocked_domain":

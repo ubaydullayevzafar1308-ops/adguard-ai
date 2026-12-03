@@ -29,7 +29,7 @@ async def test_seed_loads_everything_and_publishes_v1(
     sessionmaker, client: httpx.AsyncClient, inspector_headers: dict
 ) -> None:  # type: ignore[no-untyped-def]
     report = await _seeded(sessionmaker)
-    assert report["rules"] == 11 and report["dictionaries"] == 7 and report["rule_set_version"] == 1
+    assert report["rules"] == 12 and report["dictionaries"] == 7 and report["rule_set_version"] == 1
     assert 5 <= report["legal_texts"] <= 20 and report["terms"] > 7 * 45
 
     async with sessionmaker() as s:
@@ -44,6 +44,7 @@ async def test_seed_loads_everything_and_publishes_v1(
                 ("shared_promo_or_bot", 15),
                 ("not_in_registry", 60),
                 ("foreign_price", 15),
+                ("zero_installment", 60),
                 ("obfuscation", 15),
                 ("credit_no_warning", 15),
                 ("supplement_discount", 10),
@@ -57,7 +58,7 @@ async def test_seed_loads_everything_and_publishes_v1(
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["version"] == 1 and body["thresholds"] == {"yellow": 30, "red": 60}
-    assert len(body["rules"]) == 11
+    assert len(body["rules"]) == 12
     assert [g["title"] for g in body["org_groups"]] == ["Лицензия на проведение Умры"]
     assert set(body["dictionaries"]) == {
         "gambling",
@@ -94,7 +95,7 @@ async def test_seed_is_idempotent(sessionmaker) -> None:  # type: ignore[no-unty
     }
     async with sessionmaker() as s:
         assert (await s.execute(text("SELECT count(*) FROM knowledge.rule_sets"))).scalar() == 1
-        assert (await s.execute(text("SELECT count(*) FROM knowledge.rules"))).scalar() == 11
+        assert (await s.execute(text("SELECT count(*) FROM knowledge.rules"))).scalar() == 12
         events = (await s.execute(select(OutboxEvent).where(OutboxEvent.type == RULES_PUBLISHED))).scalars().all()
         assert len(events) == 1
 
@@ -208,7 +209,7 @@ async def test_publish_emits_event_in_same_transaction(sessionmaker) -> None:  #
         )
         assert [e.subject for e in events] == ["rule_set/1", "rule_set/2"]
         data = events[-1].data
-        assert data["version"] == 2 and data["rules_count"] == 11 and data["dictionaries_count"] == 7
+        assert data["version"] == 2 and data["rules_count"] == 12 and data["dictionaries_count"] == 7
         assert data["thresholds"] == {"yellow": 30, "red": 60}
         assert events[-1].source == "kuzatuv/knowledge"
 
@@ -291,7 +292,7 @@ async def test_snapshot_only_effective_active_rules(
     body = (await client.post("/v1/rule-sets/publish", headers=admin_headers)).json()
     codes = {r["code"] for r in body["rules"]}
     assert "draft_only" not in codes and "future_rule" not in codes and "obfuscation" not in codes
-    assert len(codes) == 10
+    assert len(codes) == 11
 
 
 async def test_new_rule_set_differs_old_preserved(
@@ -335,7 +336,7 @@ async def test_new_rule_set_differs_old_preserved(
         assert "kazino" in {t.norm for t in cur.terms("gambling")}
 
     listed = (await client.get("/v1/rule-sets", headers=inspector_headers)).json()
-    assert [(x["version"], x["rules_count"], x["dictionaries_count"]) for x in listed] == [(2, 11, 7), (1, 11, 7)]
+    assert [(x["version"], x["rules_count"], x["dictionaries_count"]) for x in listed] == [(2, 12, 7), (1, 12, 7)]
     assert (await client.get("/v1/rule-sets/99", headers=inspector_headers)).status_code == 404
 
 

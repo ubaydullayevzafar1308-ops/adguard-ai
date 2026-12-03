@@ -941,6 +941,7 @@ async def save_org_group(session: AsyncSession, data: OrgGroupIn, by: str, group
         raise NotFoundError("Группа не найдена")
     values = data.model_dump(mode="json")
     for m in values["members"]:
+        m["contacts"] = m["contacts"] or [p for p in m["phones"] if len(p) != 64]
         m["phones"] = [p if len(p) == 64 else hash_phone(p) for p in m["phones"]]
         m["channels"] = [c.lstrip("@").lower() for c in m["channels"]]
     for key, value in values.items():

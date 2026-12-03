@@ -28,7 +28,7 @@ TABLE_7_4 = {
     "supplement_discount": 10,
 }
 #: правила сверх таблицы 7.4: проверка по списку организаций (базы знаний)
-EXTRA_RULES = {"not_in_registry": 60, "foreign_price": 15}
+EXTRA_RULES = {"not_in_registry": 60, "foreign_price": 15, "zero_installment": 60}
 DICTIONARY_CODES = {"gambling", "promises", "credit", "credit_warning", "supplements", "discount", "reklama_mark"}
 
 
@@ -47,7 +47,7 @@ def test_features_constant_matches_table_7_4() -> None:
 def test_rules_are_table_7_4_plus_registry() -> None:
     rules = _load("rules.json")["rules"]
     assert {r["feature"]: r["weight"] for r in rules} == TABLE_7_4 | EXTRA_RULES
-    assert len({r["code"] for r in rules}) == len(rules) == 11
+    assert len({r["code"] for r in rules}) == len(rules) == 12
     for r in rules:
         RuleIn.model_validate({k: v for k, v in r.items() if k != "legal_text"})
 

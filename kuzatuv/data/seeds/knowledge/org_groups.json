@@ -1,5 +1,5 @@
 {
-  "_comment": "Проверенные организации. Умра: сверен с реестром Комитета по делам религий (обновлён 29.10.2026). Через «/» — другие названия тех же фирм. Телефоны — официальные номера компаний из этого реестра; в базе хранятся только HMAC. Каналы подтверждены совпадением телефона.",
+  "_comment": "Проверенные организации. Умра: сверен с реестром Комитета по делам религий (обновлён 29.10.2026). Через «/» — другие названия тех же фирм. Телефоны — официальные номера компаний из этого реестра; в базе хранятся только HMAC. Каналы подтверждены совпадением телефона. ИНН — из открытого справочника orginfo.uz (03.12.2026), только при точном совпадении названия и региона.",
   "org_groups": [
     {
       "title": "Лицензия на проведение Умры",
@@ -15,7 +15,8 @@
           "licensed": "2024-11",
           "note": "Адрес в реестре на 29.10.2026: Андижан, пр. Мустакиллик, 1",
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "310760158"
         },
         {
           "name": "Yuksak Travel Air / Yuksak Travel",
@@ -37,7 +38,8 @@
           "phones": [],
           "channels": [
             "muhtashamtravel"
-          ]
+          ],
+          "inn": "306486815"
         },
         {
           "name": "Musaffo Turizm Xizmati",
@@ -46,7 +48,8 @@
           "licensed": "2024-11",
           "note": null,
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "309524582"
         },
         {
           "name": "Risola Travel Lux / Risola Travel",
@@ -64,7 +67,8 @@
           "licensed": "2024-11",
           "note": null,
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "310846452"
         },
         {
           "name": "Hikmat Umra Travel / Hikmat Travel",
@@ -84,7 +88,8 @@
           "licensed": "2024-11",
           "note": "Адрес в реестре на 29.10.2026: Ташкент, Шайхантахурский р-н, ул. Сузук-ота, 46",
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "205300979"
         },
         {
           "name": "Family Mandarin / Travel With Family",
@@ -93,7 +98,8 @@
           "licensed": "2024-11",
           "note": "В реестре с новым названием Family Mandarin, адрес тот же",
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "310270514"
         },
         {
           "name": "Sofa Marva Tour",
@@ -102,7 +108,8 @@
           "licensed": "2024-11",
           "note": "Адрес в реестре на 29.10.2026: Ташкент, Алмазарский р-н, ул. Нодиры, 19А",
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "309837399"
         },
         {
           "name": "B2 Management",
@@ -111,7 +118,8 @@
           "licensed": "2024-11",
           "note": null,
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "306177147"
         },
         {
           "name": "Safar Time Exclusive / Safar Time",
@@ -120,7 +128,8 @@
           "licensed": "2024-11",
           "note": "Адрес в реестре на 29.10.2026: Ташкент, Чиланзарский р-н, пр. Бунёдкор, 3",
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "309887259"
         },
         {
           "name": "Centrum Holidays / Centrum Umra",
@@ -129,7 +138,8 @@
           "licensed": "2025-05-15",
           "note": null,
           "phones": [],
-          "channels": []
+          "channels": [],
+          "inn": "306985922"
         },
         {
           "name": "Buxoro Umra Jamiyati",

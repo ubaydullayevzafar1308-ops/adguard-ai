@@ -44,6 +44,12 @@ async def queue(
         raise HTTPException(422, detail=str(exc)) from exc
 
 
+@router.get("/v1/queue/clean", response_model=list[QueueItem])
+async def queue_clean(session: SessionDep, principal: AuthDep, limit: int = Query(60, ge=1, le=300)) -> list[QueueItem]:
+    """Свежие посты без нарушений (зелёные)."""
+    return await service.list_clean(session, limit)
+
+
 @router.get("/v1/cases/stats", response_model=CaseStats)
 async def case_stats(session: SessionDep, principal: AuthDep) -> CaseStats:
     return await service.stats(session)

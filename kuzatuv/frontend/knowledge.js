@@ -32,13 +32,27 @@ async function loadGroups(){
   box.innerHTML = KB.groups.map(g => `<details style="border-top:1px solid var(--line2);padding:10px 0"><summary style="cursor:pointer"><b>${esc(g.title)}</b>
       <span class="mut small">${g.members.length} ${words(g.members.length, 'организация', 'организации', 'организаций')}</span>
       ${g.applied ? '<span class="st g"><i></i>действует</span>' : '<span class="st y"><i></i>ещё не применён</span>'}</summary>
-    <table class="tbl bordered" style="margin:10px 0"><tr><th>№</th><th>Организация</th><th>Город</th><th>Адрес</th><th>Лицензия</th></tr>${g.members.map((m, i) => `<tr><td>${i + 1}</td><td>${esc(m.name)}${m.note ? `<div class="small mut">${esc(m.note)}</div>` : ''}</td><td>${esc(m.city || '—')}</td><td>${esc(m.address || '—')}</td><td style="white-space:nowrap">${esc(m.licensed || '—')}</td></tr>`).join('')}</table>
+    <div class="orgs">${g.members.map((m, i) => `<button type="button" data-org="${+g.id}:${i}"><b>${esc(m.name.split('/')[0].trim())}</b><span>${esc(m.city || 'Город не указан')}</span></button>`).join('')}</div>
     <p class="small mut" style="margin:0 0 10px">Слова темы: ${g.topics.map(esc).join(', ')}. Обновлён ${dt(g.updated_at)}.${safeUrl(g.source) ? ` <a href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Источник</a>` : g.source ? ' Источник: ' + esc(g.source) : ''}</p>
     <button class="btn btn-sm" data-edit="${+g.id}">Изменить</button> <button class="btn btn-sm btn-danger" data-del="${+g.id}">Удалить</button>
     ${g.applied ? '' : ' <button class="btn btn-sm btn-pri" data-apply>Применить</button>'}</details>`).join('') || emptyHTML('Списков пока нет', 'Создайте первый список проверенных организаций.');
+  box.querySelectorAll('[data-org]').forEach(b => b.onclick = () => { const [gid, i] = b.dataset.org.split(':'), g = KB.groups.find(x => x.id === +gid); orgCard(g, g.members[+i]); });
   box.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => groupForm(KB.groups.find(g => g.id === +b.dataset.edit)));
   box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => removeGroup(KB.groups.find(g => g.id === +b.dataset.del)));
   box.querySelectorAll('[data-apply]').forEach(b => b.onclick = () => publish('Список применён.'));
+}
+/* карточка организации: всё, что о ней известно из официальных источников */
+const tel = p => { const d = String(p).replace(/\D/g, ''); return d.length === 12 ? `+${d.slice(0, 3)} ${d.slice(3, 5)} ${d.slice(5, 8)}-${d.slice(8, 10)}-${d.slice(10)}` : p; };
+const since = v => { const m = /^(\d{4})-(\d{2})/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, 1).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(/\s?г\.$/, '') : v; };
+function orgCard(g, m){
+  const [name, ...other] = m.name.split('/').map(x => x.trim()), none = '<span class="mut">нет данных</span>';
+  const rows = [['ИНН', m.inn ? `<b>${esc(m.inn)}</b>` : none],
+    ['Телефоны', (m.contacts || []).map(p => `<a href="tel:+${esc(String(p).replace(/\D/g, ''))}">${esc(tel(p))}</a>`).join('<br>') || none],
+    ['Город', esc(m.city || '') || none], ['Адрес', esc(m.address || '') || none], ['Лицензия с', esc(since(m.licensed) || '') || none],
+    ['Telegram', (m.channels || []).map(c => `<a href="https://t.me/${esc(c)}" target="_blank" rel="noopener noreferrer">@${esc(c)}</a>`).join('<br>') || none],
+    ...(other.length ? [['Другие названия', esc(other.join(', '))]] : []), ...(m.note ? [['Примечание', esc(m.note)]] : [])];
+  modal(`${head(esc(name))}<div class="panel-b"><div class="kv" style="font-size:15px;gap:12px 16px">${rows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join('')}</div>
+    ${safeUrl(g.source) ? `<p class="small" style="margin:18px 0 0"><a href="${esc(g.source)}" target="_blank" rel="noopener noreferrer">Открыть официальный реестр</a></p>` : ''}</div>`);
 }
 /* список влияет на баллы после публикации набора правил, её делает администратор */
 async function publish(done){
@@ -63,7 +77,7 @@ function groupForm(g){
       title: f.title.value.trim(), source: f.source.value.trim() || null,
       topics: f.topics.value.split(',').map(x => x.trim()).filter(Boolean),
       members: f.members.value.split('\n').map(l => l.split(';').map(x => x.trim())).filter(p => p[0]).map(p => { const old = g && g.members.find(m => m.name === p[0]) || {};  // телефоны и каналы в форме не видны, сохраняем
-        return { ...Object.fromEntries(COLS.map((c, i) => [c, p[i] || null])), phones: old.phones || [], channels: old.channels || [] }; }) };
+        return { ...Object.fromEntries(COLS.map((c, i) => [c, p[i] || null])), phones: old.phones || [], contacts: old.contacts || [], inn: old.inn || null, channels: old.channels || [] }; }) };
     try { await api('/v1/org-groups' + (g ? '/' + g.id : ''), { method: g ? 'PUT' : 'POST', body }); closeModal(); await publish('Список сохранён и применён.'); }
     catch(err){ $('#kb-ge').innerHTML = note('bad', esc(err.message)); }
   };

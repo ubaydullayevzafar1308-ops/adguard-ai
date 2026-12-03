@@ -490,8 +490,9 @@ async def list_signals(
     min_score: int | None = None,
     limit: int = 100,
     offset: int = 0,
+    newest: bool = False,
 ) -> list[SignalOut]:
-    """Последние сигналы постов (по одному на пост), сортировка по баллу. ``status``: строка или список."""
+    """Последние сигналы постов (по одному на пост), сортировка по баллу или (``newest``) сначала новые посты."""
     statuses = [status] if isinstance(status, str) else list(status or [])
     for s in statuses:
         if s not in SIGNAL_STATUSES:
@@ -502,7 +503,8 @@ async def list_signals(
         stmt = stmt.where(Signal.status.in_(statuses))
     if min_score is not None:
         stmt = stmt.where(Signal.score >= int(min_score))
-    stmt = stmt.order_by(Signal.score.desc(), Signal.id.desc()).limit(limit).offset(offset)
+    order = (Signal.post_id.desc(),) if newest else (Signal.score.desc(), Signal.id.desc())
+    stmt = stmt.order_by(*order).limit(limit).offset(offset)
     return [_signal_out(r) for r in (await session.execute(stmt)).scalars()]
 
 

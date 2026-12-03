@@ -55,6 +55,10 @@ a{color:var(--pri);text-decoration:none}a:hover{text-decoration:underline}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .pills button,.pills a{border:0;background:#fff;border-radius:20px;padding:8px 16px;font:inherit;font-weight:500;color:var(--ink2);cursor:pointer}
 .pills button:hover,.pills a:hover{color:var(--pri);text-decoration:none}.pills button.on,.pills a.on{background:var(--ink);color:#fff}.pills button span,.pills a span{opacity:.6;margin-left:6px;font-variant-numeric:tabular-nums}
+i.star{display:inline-block;width:14px;height:14px;clip-path:var(--star);margin-right:8px;vertical-align:-2px}i.star.r{background:var(--r)}i.star.y{background:var(--y-dot)}i.star.g{background:#16a37f}
+.sec{margin-bottom:30px}.sec h2{display:flex;align-items:center;font-size:19px;font-weight:600;margin:0 0 12px}.sec h2 i.star{width:18px;height:18px}.sec h2 span{color:var(--mut);font-weight:500;margin-left:10px}.sec h2 .btn{margin-left:auto}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.orgs button{border:0;background:var(--hover);border-radius:14px;padding:14px 16px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}.orgs button:hover{background:var(--pri-bg)}.orgs b{display:block;font-weight:600}.orgs span{color:var(--mut);font-size:13.5px}
 .feed{background:#fff;border-radius:18px;overflow:hidden}
 .it{display:flex;align-items:center;border-top:1px solid var(--line2)}.it:first-child{border-top:0}.it:hover{background:var(--hover)}
 .it>a{flex:1;min-width:0;display:grid;grid-template-columns:52px 46px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 20px;color:inherit}.it>a:hover{text-decoration:none}
@@ -392,7 +396,7 @@ const caseB = s => s ? `<span class="st ${(CASE_ST[s]||['',''])[1]}"><i></i>${(C
 const scoreSev = v => v >= 60 ? 'r' : v >= 30 ? 'y' : 'g';
 const riskB = v => isNum(v) ? `<span class="risk"><span class="m"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${v>=60?'var(--r)':v>=30?'var(--y-dot)':'var(--g)'}"></i></span>${Math.round(v)}</span>` : '<span class="mut">—</span>';
 const wSev = w => w >= 25 ? 'r' : w >= 10 ? 'y' : 'n';
-const WHY = { forbidden_topic:'Азартные игры', blocked_domain:'Заблокированный сайт', similar_to_confirmed:'Похоже на нарушение', no_reklama_mark:'Нет пометки «реклама»', promise:'Обещания', shared_promo_or_bot:'Общий промокод или бот', obfuscation:'Маскировка слов', not_in_registry:'Не сходится с реестром', foreign_price:'Цена в валюте', credit_no_warning:'Кредит без предупреждения', supplement_discount:'БАД со скидкой' };
+const WHY = { forbidden_topic:'Азартные игры', blocked_domain:'Заблокированный сайт', similar_to_confirmed:'Похоже на нарушение', no_reklama_mark:'Нет пометки «реклама»', promise:'Обещания', shared_promo_or_bot:'Общий промокод или бот', obfuscation:'Маскировка слов', zero_installment:'Рассрочка «без процентов»', not_in_registry:'Не сходится с реестром', foreign_price:'Цена в валюте', credit_no_warning:'Кредит без предупреждения', supplement_discount:'БАД со скидкой' };
 const chip = f => `<span class="chip ${wSev(f.weight)}" style="font-family:inherit" title="${esc(f.title || f.code)}: +${esc(f.weight ?? 0)} к баллу">${esc(WHY[f.code] || f.title || f.code)}</span>`;
 const KIND_L = {image:'Картинка', text:'Текст'};
 const DOM_ST = {new:['Новый','n'], mirror:['Зеркало','y'], requested:['Запрос на блокировку','b'], blocked:['Заблокирован','k'], blocked_but_active:['Заблокирован, но работает','r']};
@@ -401,7 +405,7 @@ const seal = (score, st, size = '') => `<span class="seal ${sevCls(st)} ${size}"
 const initial = t => ([...String(t || '')].find(c => /\p{L}/u.test(c)) || '?').toUpperCase();
 const ava = (sha, title, cls = 'av') => sha ? imgBox(sha, cls, 18) : `<div class="${cls} av ltr" aria-hidden="true">${esc(initial(title))}</div>`;
 const whyText = f => WHY[f.code] || f.title || f.code;
-const reason = x => { const f = x.features.slice().sort((a, b) => (b.weight || 0) - (a.weight || 0)); return f.length ? whyText(f[0]) + (f.length > 1 ? ' и ещё ' + (f.length - 1) : '') : 'Причина не указана'; };
+const reason = x => { const f = x.features.slice().sort((a, b) => (b.weight || 0) - (a.weight || 0)); return f.length ? whyText(f[0]) + (f.length > 1 ? ' и ещё ' + (f.length - 1) : '') : 'Нарушений не найдено'; };
 const domB = s => `<span class="sev ${(DOM_ST[s]||['','n'])[1]}">${(DOM_ST[s]||[esc(s)])[0]}</span>`;
 function trackerLabel(v){
   const s = String(v || ''); const i = s.indexOf(':'); if(i < 0) return s;
@@ -607,7 +611,7 @@ async function render(){
 window.addEventListener('hashchange', () => { closeModal(); render(); window.scrollTo(0, 0); });
 
 /* ============================ 1. ОЧЕРЕДЬ ============================ */
-const Q = { data: null, src: null, note: null, f: 'all', open: new Set(), n: 30 };
+const Q = { data: null, src: null, note: null, f: 'all', open: new Set(), n: 30, clean: [], greens: 0 };
 function normRow(r){
   return { ...r, key: String(r.case_id), features: arr(r.features), score: isNum(r.score) ? r.score : 0 };
 }
@@ -635,7 +639,9 @@ async function loadQueue(force){
     let d;
     try { d = await api('/v1/queue?limit=500'); }
     catch(e){ if(e.status === 422) d = await api('/v1/queue'); else throw e; }
-    Q.data = arr(d).map(normRow); Q.src = 'cases'; Q.note = null;
+    const [clean, stats] = await Promise.all([tryApi('/v1/queue/clean?limit=150', []), tryApi('/v1/signals/stats', null)]);
+    Q.data = arr(d).map(normRow); Q.src = 'cases'; Q.note = null; Q.greens = (stats && stats.green) || 0;
+    Q.clean = arr(clean).map(x => ({ ...normRow(x), key: 'p' + x.post_id }));
   } catch(e){
     if(e.kind === 'notoken' || e.status === 401 || e.status === 403) throw e;
     try { Q.data = await queueFromSignals(); Q.src = 'signals'; Q.note = e.message; }
@@ -645,26 +651,36 @@ async function loadQueue(force){
 }
 const prio = r => isNum(r.priority) ? r.priority : r.score;
 const decidedRow = x => ['confirmed', 'dismissed'].includes(x.case_status);
-const FILTERS = [['all','Все', x => !decidedRow(x)], ['red','Похоже на нарушение', x => !decidedRow(x) && x.signal_status === 'red'], ['yellow','Проверить', x => !decidedRow(x) && x.signal_status === 'yellow'], ['done','Решено', decidedRow]];
+const FILTERS = [['all','Все',''], ['red','Нарушения','r'], ['yellow','Проверить','y'], ['green','В порядке','g'], ['done','Решено','']];
+const inFilter = { red: x => !decidedRow(x) && x.signal_status === 'red', yellow: x => !decidedRow(x) && x.signal_status === 'yellow', green: x => x.signal_status === 'green', done: decidedRow };
+/* чтобы наверху были разные проблемы, а не одна тема: темы чередуются */
+function mixTopics(groups){
+  const by = new Map(); groups.forEach(g => { const c = catOf(g[1][0])[0]; (by.get(c) || by.set(c, []).get(c)).push(g); });
+  const out = [], q = [...by.values()]; while(q.some(a => a.length)) q.forEach(a => a.length && out.push(a.shift())); return out;
+}
 const caseTag = x => x.case_status && x.case_status !== 'new' ? ` <span class="sev ${(CASE_ST[x.case_status] || ['', 'n'])[1] || 'n'}">${(CASE_ST[x.case_status] || [x.case_status])[0]}</span>` : '';
 VIEWS.queue = async function(v, alive){
   await loadQueue(query.get('refresh') === '1');
   if(!alive()) return;
   hideBanner();
   const all = Q.data.slice().sort((a, b) => prio(b) - prio(a) || b.score - a.score);
-  const list = all.filter((FILTERS.find(f => f[0] === Q.f) || FILTERS[0])[2]);
+  const pick = k => k === 'green' ? arr(Q.clean) : all.filter(inFilter[k]);
+  const total = k => k === 'all' ? pick('red').length + pick('yellow').length + Q.greens : k === 'green' ? Q.greens : pick(k).length;
   // один канал — одна строка, остальные его посты раскрываются кнопкой
-  const by = new Map(); list.forEach(x => { const k = x.channel || x.key; (by.get(k) || by.set(k, []).get(k)).push(x); });
-  const groups = [...by.entries()], red = all.filter(FILTERS[1][2]).length;
+  const group = k => { const by = new Map(); pick(k).forEach(x => { const c = x.channel || x.key; (by.get(c) || by.set(c, []).get(c)).push(x); }); const g = [...by.entries()]; return k === 'red' ? mixTopics(g) : g; };
   const row = (x, k, rest) => `<div class="it"><a href="#/case/${esc(x.key)}">${seal(x.score, x.signal_status)}${ava(x.thumb_sha256, x.channel_title || x.channel)}
-    <div class="nm"><b>${esc(x.channel_title || x.channel || 'Без названия')}</b>${demoB(x.channel)}${x.reported ? ' <span class="sev r">Сигнал сотрудника</span>' : ''}${caseTag(x)}<p>${esc(reason(x))}</p></div>
+    <div class="nm"><b>${esc(x.channel_title || x.channel || 'Без названия')}</b>${demoB(x.channel)}${caseTag(x)}<p>${esc(reason(x))}</p></div>
     <div class="tm">${rel(x.published_at)}${x.views ? `<br>${fmtN(x.views)} ${plural(x.views, 'просмотр', 'просмотра', 'просмотров')}` : ''}</div></a>${rest ? `<button type="button" aria-expanded="${Q.open.has(k)}" data-ch="${esc(k)}">${Q.open.has(k) ? 'Свернуть' : 'Ещё ' + rest}</button>` : ''}</div>`;
   const sub = x => `<div class="it sub"><a href="#/case/${esc(x.key)}">${seal(x.score, x.signal_status, 'sm')}<div class="nm"><p>${esc(reason(x))}${caseTag(x)}</p></div><div class="tm">${rel(x.published_at)}</div></a></div>`;
+  const rows = gs => gs.map(([k, xs]) => row(xs[0], k, xs.length - 1) + (Q.open.has(k) ? xs.slice(1).map(sub).join('') : '')).join('');
+  const red = total('red'), one = Q.f === 'all' ? [] : group(Q.f);
+  const section = k => { const gs = group(k), f = FILTERS.find(x => x[0] === k); return gs.length ? `<section class="sec"><h2><i class="star ${f[2]}"></i>${f[1]}<span>${fmtN(total(k))}</span>${gs.length > 6 ? `<button type="button" class="btn btn-sm" data-f="${k}">Показать все</button>` : ''}</h2><div class="feed">${rows(gs.slice(0, 6))}</div></section>` : ''; };
   v.innerHTML = `<div class="ph"><div><h1>Поток</h1><p>${red ? `${fmtN(red)} ${plural(red, 'объявление похоже', 'объявления похожи', 'объявлений похожи')} на нарушение` : 'Новых подозрительных объявлений нет'}</p></div></div>
   ${Q.src !== 'cases' ? `<div class="note warn" style="margin-bottom:14px">Решения сейчас недоступны. ${esc(Q.note || '')}</div>` : ''}
-  <div class="pills">${FILTERS.map(([k, t, f]) => `<button type="button" class="${Q.f === k ? 'on' : ''}" aria-pressed="${Q.f === k}" onclick="Q.f='${k}';Q.n=30;render()">${t}<span>${all.filter(f).length}</span></button>`).join('')}</div>
-  <div class="feed" id="feed">${groups.slice(0, Q.n).map(([k, xs]) => row(xs[0], k, xs.length - 1) + (Q.open.has(k) ? xs.slice(1).map(sub).join('') : '')).join('') || emptyHTML('Здесь пусто', Q.f === 'done' ? 'Решённые дела появятся здесь.' : 'Система ещё не нашла подозрительных объявлений.')}</div>
-  ${groups.length > Q.n ? `<div style="text-align:center;margin-top:18px"><button class="btn" onclick="Q.n+=30;render()">Показать ещё</button></div>` : ''}`;
+  <div class="pills">${FILTERS.map(([k, t, c]) => `<button type="button" class="${Q.f === k ? 'on' : ''}" aria-pressed="${Q.f === k}" data-f="${k}">${c ? `<i class="star ${c}"></i>` : ''}${t}<span>${fmtN(total(k))}</span></button>`).join('')}</div>
+  <div id="feed">${Q.f === 'all' ? ['red', 'yellow', 'green'].map(section).join('') || emptyHTML('Здесь пусто', 'Система ещё не нашла объявлений.') : `<div class="feed">${rows(one.slice(0, Q.n)) || emptyHTML('Здесь пусто', Q.f === 'done' ? 'Решённые дела появятся здесь.' : 'Таких объявлений пока нет.')}</div>`}</div>
+  ${one.length > Q.n ? `<div style="text-align:center;margin-top:18px"><button class="btn" onclick="Q.n+=30;render()">Показать ещё</button></div>` : ''}`;
+  v.onclick = e => { const b = e.target.closest('button[data-f]'); if(b && route === 'queue'){ Q.f = b.dataset.f; Q.n = 30; render(); window.scrollTo(0, 0); } };
   $('#feed').onclick = e => { const b = e.target.closest('button[data-ch]'); if(!b) return; const k = b.dataset.ch; Q.open.has(k) ? Q.open.delete(k) : Q.open.add(k); render(); };
 };
 
@@ -786,7 +802,7 @@ function renderCase(v = $('#view')){
         ${tme ? `<a href="${esc(tme)}" target="_blank" rel="noopener noreferrer">${/^https:\/\/([a-z0-9-]+\.)*olx\.uz\//i.test(tme) ? 'Открыть на OLX' : 'Открыть в Telegram'}</a>` : ''}
         ${cs.id != null ? `<button type="button" onclick="download('/v1/cases/${esc(cs.id)}/evidence.zip','kuzatuv_case_${esc(cs.id)}_evidence.zip')">Скачать доказательства</button>` : ''}
         ${canDecide && cs.status === 'new' ? '<button type="button" onclick="takeCase()">Взять в работу</button>' : ''}</div></details></div></div>
-  ${C.fallback ? `<div class="note warn" style="margin-bottom:14px">По этому объявлению ещё нет дела, поэтому решение принять нельзя.</div>` : ''}
+  ${C.fallback && !(sig && sig.status === 'green') ? `<div class="note warn" style="margin-bottom:14px">По этому объявлению ещё нет дела, поэтому решение принять нельзя.</div>` : ''}
   ${cs.status === 'confirmed' && !C.fallback ? `<div class="panel" style="margin-bottom:20px"><div class="panel-h"><h2>Что дальше</h2></div><div class="panel-b flow" id="next">${loadingHTML()}</div></div>` : ''}
   ${shown.length > 1 ? `<div class="tabs">${shown.map(([k, l, c]) => `<a class="${CV.tab === k ? 'on' : ''}" data-tab="${k}" role="button" tabindex="0" onclick="CV.tab='${k}';renderCase()" onkeydown="if(event.key==='Enter')this.click()">${l}${c}</a>`).join('')}</div>` : ''}
   <div id="tabc" class="${CV.tab === 'main' ? 'cgrid' : 'panel tb'}"></div>`;
@@ -851,11 +867,11 @@ function renderCaseTab(){
     feats.forEach(f => arr(f.matches).forEach(m => { if(m.bbox && m.media_sha256) (ocrBy[m.media_sha256] = ocrBy[m.media_sha256] || []).push({ bbox: m.bbox, code: f.code, weight: f.weight }); }));
     const law = {}; C.legal_texts.forEach(l => law[l.id] = l);
     t.innerHTML = `<article class="post"><div class="posttext" id="posttext">${hl.html || '<span class="mut">В объявлении нет текста</span>'}</div>${C.post.media.map(sha => imgBox(sha, 'creative', 26, ocrBy[sha] ? `data-boxes="${esc(JSON.stringify(ocrBy[sha]))}"` : '')).join('')}</article>
-      <section><h2 style="font-size:19px;margin:2px 0 14px">Почему система обратила внимание</h2>
+      <section><h2 style="font-size:19px;margin:2px 0 14px">${feats.length ? 'Почему система обратила внимание' : 'Нарушений не найдено'}</h2>
       ${feats.map((f, i) => { const l = law[f.legal_text_id], frag = f.fragment || (arr(f.matches)[0] || {}).fragment, u = l && safeUrl(l.url);
         return `<details class="why" ${i === 0 ? 'open' : ''}><summary><i class="${wSev(f.weight)}"></i>${esc(f.title || whyText(f))}<span>+${esc(f.weight)}</span></summary><div class="w">
           ${frag ? `Найдено${f.source === 'ocr' ? ' на картинке' : ''}: <q>${esc(String(frag).slice(0, 160))}</q>` : ''}
-          ${l ? `<blockquote>${esc(l.text || '')}</blockquote><span class="small mut">${esc(l.law || '')}, ${esc(l.article || '')}</span>${u ? ` <a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Открыть закон</a>` : ''}` : ''}</div></details>`; }).join('') || '<div class="mut">Причин не найдено.</div>'}
+          ${l ? `<blockquote>${esc(l.text || '')}</blockquote><span class="small mut">${esc(l.law || '')}, ${esc(l.article || '')}</span>${u ? ` <a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Открыть закон</a>` : ''}` : ''}</div></details>`; }).join('') || '<p class="mut" style="margin:0">Система проверила текст, картинки и ссылки.</p>'}
       ${['confirmed', 'dismissed'].includes(C.case.status) ? decisionPanel(C) : '<p class="small mut" style="margin:14px 2px">Решение о нарушении принимает инспектор.</p>'}</section>`;
   }
   else if(CV.tab === 'similar'){
@@ -997,6 +1013,7 @@ VIEWS.similar = async function(v, alive){
 /* Группы по смыслу: пост попадает в первую подходящую категорию */
 const CATS = [
   ['gambling','Азартные игры и ставки','Казино, букмекеры, слоты','forbidden_topic'],
+  ['instal','Рассрочка «без процентов»','','zero_installment'],
   ['promise','Обещания дохода и лечения','«Гарантированный доход», «вылечит»','promise'],
   ['credit','Кредиты и рассрочка','Нет предупреждения о рисках','credit_no_warning'],
   ['health','БАД и добавки','Скидки на добавки','supplement_discount'],

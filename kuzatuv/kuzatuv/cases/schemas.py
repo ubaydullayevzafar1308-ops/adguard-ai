@@ -67,7 +67,8 @@ class FeatureBrief(BaseModel):
 
 
 class QueueItem(BaseModel):
-    case_id: int
+    #: у постов без нарушений дела нет
+    case_id: int | None = None
     post_id: int
     channel: str | None = None
     channel_title: str | None = None
@@ -75,8 +76,8 @@ class QueueItem(BaseModel):
     text_preview: str = ""
     score: int
     signal_status: str | None = None
-    case_status: CaseStatus
-    priority: float
+    case_status: CaseStatus | None = None
+    priority: float = 0
     views: int | None = None
     features: list[FeatureBrief] = Field(default_factory=list)
     cluster_id: int | None = None

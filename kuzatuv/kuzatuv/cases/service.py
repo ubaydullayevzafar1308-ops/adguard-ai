@@ -321,6 +321,40 @@ def _preview(text: str | None) -> str:
     return t if len(t) <= PREVIEW_LEN else t[: PREVIEW_LEN - 1].rstrip() + "…"
 
 
+async def list_clean(session: AsyncSession, limit: int = 60) -> list[QueueItem]:
+    """Свежие посты, в которых система не нашла нарушений (зелёные). Дел по ним нет — только просмотр."""
+    signals = await _call("classificator", "list_signals", session, status="green", limit=1000, newest=True, default=[])
+    posts = await _posts_by_id(session, [int(_get(s, "post_id")) for s in signals or []])
+    # канал, у которого есть подозрительные посты, в разделе «В порядке» сбивает с толку
+    bad_ids = select(Case.post_id).where(Case.signal_status != "green", Case.status != "dismissed")
+    bad = await _posts_by_id(session, [int(x) for x in (await session.execute(bad_ids)).scalars()])
+    suspicious = {_get(p, "username") for p in bad.values()}
+    channels = _Channels(session)
+    out: list[QueueItem] = []
+    for s in signals or []:
+        post = posts.get(int(_get(s, "post_id")))
+        if post is None or not (_get(post, "text_raw") or _get(post, "media")) or _get(post, "username") in suspicious:
+            continue
+        media = list(_get(post, "media") or [])
+        out.append(
+            QueueItem(
+                post_id=int(_get(post, "id")),
+                channel=_get(post, "username"),
+                channel_title=await channels.title(_get(post, "channel_id")),
+                published_at=_get(post, "published_at"),
+                text_preview=_preview(_get(post, "text_raw")),
+                score=int(_get(s, "score") or 0),
+                signal_status="green",
+                views=_get(post, "views"),
+                thumb_sha256=media[0] if media else None,
+                signal_id=_get(s, "id"),
+            )
+        )
+    # сначала посты совсем без признаков, среди них — самые новые
+    out.sort(key=lambda x: (x.score > 0, -(x.published_at.timestamp() if x.published_at else 0)))
+    return out[:limit]
+
+
 async def list_queue(
     session: AsyncSession,
     status: str | Sequence[str] | None = None,
