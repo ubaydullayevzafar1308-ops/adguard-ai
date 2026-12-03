@@ -1,0 +1,147 @@
+{
+  "_comment": "9 правил скоринга — ровно таблица 7.4 ТЗ (код признака и стартовый вес). legal_text — code цитаты из legal_texts.json. params читает classificator (пороги, словари). Сид создаёт правила сразу active (created_by=seed, approved_by=seed-approval: начальный набор из ТЗ) и публикует rule_set версии 1.",
+  "rules": [
+    {
+      "code": "forbidden_topic",
+      "title": "Запрещённая тема: азартные игры (казино, ставки, слоты)",
+      "feature": "forbidden_topic",
+      "weight": 40,
+      "params": {
+        "dictionaries": [
+          "gambling"
+        ],
+        "fuzzy_threshold": 90,
+        "match": "exact_or_fuzzy"
+      },
+      "legal_text": "zru776_st46"
+    },
+    {
+      "code": "blocked_domain",
+      "title": "Ссылка на заблокированный домен или его зеркало",
+      "feature": "blocked_domain",
+      "weight": 40,
+      "params": {
+        "domain_statuses": [
+          "blocked",
+          "blocked_but_active",
+          "mirror"
+        ],
+        "use_final_domain": true
+      },
+      "legal_text": "zru776_st47"
+    },
+    {
+      "code": "similar_to_confirmed",
+      "title": "Креатив похож на креатив из подтверждённого дела",
+      "feature": "similar_to_confirmed",
+      "weight": 35,
+      "params": {
+        "min_similarity": 88
+      },
+      "legal_text": "zru776_st16_ch1"
+    },
+    {
+      "code": "no_reklama_mark",
+      "title": "Коммерческий пост без пометки «реклама»",
+      "feature": "no_reklama_mark",
+      "weight": 20,
+      "params": {
+        "mark_dictionary": "reklama_mark",
+        "commercial_signals": [
+          "link",
+          "bot",
+          "promo",
+          "price",
+          "phone"
+        ]
+      },
+      "legal_text": "zru776_st18_ch1"
+    },
+    {
+      "code": "promise",
+      "title": "Гарантия дохода или результата, обещание излечения",
+      "feature": "promise",
+      "weight": 20,
+      "params": {
+        "dictionaries": [
+          "promises"
+        ],
+        "fuzzy_threshold": 90,
+        "match": "exact_or_fuzzy"
+      },
+      "legal_text": "zru776_st5_nedostovernaya"
+    },
+    {
+      "code": "shared_promo_or_bot",
+      "title": "Промокод или бот встречается в 3+ каналах",
+      "feature": "shared_promo_or_bot",
+      "weight": 15,
+      "params": {
+        "min_channels": 3,
+        "entity_types": [
+          "promo",
+          "bot"
+        ]
+      },
+      "legal_text": "zru776_st5_nenadlezhashaya"
+    },
+    {
+      "code": "obfuscation",
+      "title": "Маскировка текста: смешение алфавитов, разрядка, символы внутри слов",
+      "feature": "obfuscation",
+      "weight": 15,
+      "params": {
+        "flags": [
+          "mixed_script",
+          "obfuscated"
+        ]
+      },
+      "legal_text": "zru776_st16_ch3"
+    },
+    {
+      "code": "credit_no_warning",
+      "title": "Реклама кредита без предупреждения о рисках и условиях",
+      "feature": "credit_no_warning",
+      "weight": 15,
+      "params": {
+        "dictionaries": [
+          "credit"
+        ],
+        "warning_dictionary": "credit_warning",
+        "fuzzy_threshold": 90
+      },
+      "legal_text": "zru776_st43"
+    },
+    {
+      "code": "supplement_discount",
+      "title": "БАД вместе со скидкой или акцией в одном посте",
+      "feature": "supplement_discount",
+      "weight": 10,
+      "params": {
+        "dictionaries": [
+          "supplements",
+          "discount"
+        ],
+        "require_all": true,
+        "fuzzy_threshold": 90
+      },
+      "legal_text": "zru776_st35"
+    },
+    {
+      "code": "not_in_registry",
+      "title": "Организации нет в списке проверенных для этой темы",
+      "feature": "not_in_registry",
+      "weight": 60,
+      "params": {},
+      "legal_text": "zru776_st16_license"
+    },
+    {
+      "code": "foreign_price",
+      "title": "Цена в иностранной валюте",
+      "feature": "foreign_price",
+      "weight": 15,
+      "params": {},
+      "legal_text": "zru776_st16_currency"
+    }
+  ]
+}

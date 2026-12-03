@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/cluster.updated.v1.json",
+  "title": "cluster.updated.v1 — data",
+  "description": "graph создал или изменил кластер (сеть каналов по общим уликам, раздел 7.5 п. 11 ТЗ). Публикуется только при изменении состава, ролей, уверенности или гипотез (повторная обработка того же не порождает событие). subject: cluster/<cluster_id>. Детали — graph.service.get_cluster(cluster_id). Слушает classificator (пересчёт сигналов постов кластера).",
+  "type": "object",
+  "required": ["cluster_id", "post_ids"],
+  "properties": {
+    "cluster_id": {"type": "integer", "minimum": 1, "description": "graph.clusters.id"},
+    "post_ids": {"type": "array", "items": {"type": "integer", "minimum": 1}, "description": "collector.posts.id постов каналов-издателей кластера, по возрастанию"}
+  },
+  "examples": [
+    {"cluster_id": 7, "post_ids": [1024, 1031, 1040]}
+  ]
+}

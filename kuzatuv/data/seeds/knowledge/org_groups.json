@@ -1,0 +1,147 @@
+{
+  "_comment": "Проверенные организации. Умра: сверен с реестром Комитета по делам религий (обновлён 29.10.2026). Через «/» — другие названия тех же фирм. Телефоны — официальные номера компаний из этого реестра; в базе хранятся только HMAC. Каналы подтверждены совпадением телефона.",
+  "org_groups": [
+    {
+      "title": "Лицензия на проведение Умры",
+      "topics": [
+        "umra",
+        "умра"
+      ],
+      "members": [
+        {
+          "name": "Ihlos Travel 1",
+          "city": "Андижан",
+          "address": "МСГ «Узбегим», проспект Бабура, 40В",
+          "licensed": "2024-11",
+          "note": "Адрес в реестре на 29.10.2026: Андижан, пр. Мустакиллик, 1",
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Yuksak Travel Air / Yuksak Travel",
+          "city": "Маргилан",
+          "address": "ул. Бурхануддина Маргинани, 3Б",
+          "licensed": "2024-11",
+          "note": "Адрес в реестре на 29.10.2026: Фергана, пр. Аль-Фергани, 20",
+          "phones": [],
+          "channels": [
+            "yuksaktravel"
+          ]
+        },
+        {
+          "name": "Muhtasham Travel",
+          "city": "Наманган",
+          "address": "МСГ «Шодлик», ул. Навои, дом 2/1, кв. 3С",
+          "licensed": "2024-11",
+          "note": null,
+          "phones": [],
+          "channels": [
+            "muhtashamtravel"
+          ]
+        },
+        {
+          "name": "Musaffo Turizm Xizmati",
+          "city": "Наманган",
+          "address": "массив Бабура-10, 4",
+          "licensed": "2024-11",
+          "note": null,
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Risola Travel Lux / Risola Travel",
+          "city": "Наманган",
+          "address": "ул. Уйчи, 1",
+          "licensed": "2024-11",
+          "note": null,
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Xorazm Umra Jamiyati",
+          "city": "Ургенч",
+          "address": "ул. Пахлавона Махмуда, 350",
+          "licensed": "2024-11",
+          "note": null,
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Hikmat Umra Travel / Hikmat Travel",
+          "city": "Ташкент",
+          "address": "Мирабадский р-н, пр. Амира Темура, 43, кв. 41",
+          "licensed": "2024-11",
+          "note": null,
+          "phones": [],
+          "channels": [
+            "hikmat_travel"
+          ]
+        },
+        {
+          "name": "Real Dreams",
+          "city": "Ташкент",
+          "address": "Алмазарский р-н, 14-й тупик Заркайнар, 75",
+          "licensed": "2024-11",
+          "note": "Адрес в реестре на 29.10.2026: Ташкент, Шайхантахурский р-н, ул. Сузук-ота, 46",
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Family Mandarin / Travel With Family",
+          "city": "Ташкент",
+          "address": "Алмазарский р-н, МКАД, 21",
+          "licensed": "2024-11",
+          "note": "В реестре с новым названием Family Mandarin, адрес тот же",
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Sofa Marva Tour",
+          "city": "Ташкент",
+          "address": "Алмазарский р-н, махалля «Зиё», МКАД, 19",
+          "licensed": "2024-11",
+          "note": "Адрес в реестре на 29.10.2026: Ташкент, Алмазарский р-н, ул. Нодиры, 19А",
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "B2 Management",
+          "city": "Ташкент",
+          "address": "Яккасарайский р-н, ул. Урикзор, 124",
+          "licensed": "2024-11",
+          "note": null,
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Safar Time Exclusive / Safar Time",
+          "city": "Ташкент",
+          "address": "Чиланзарский р-н, пр. Бунёдкор, 2",
+          "licensed": "2024-11",
+          "note": "Адрес в реестре на 29.10.2026: Ташкент, Чиланзарский р-н, пр. Бунёдкор, 3",
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Centrum Holidays / Centrum Umra",
+          "city": "Ташкент",
+          "address": "Мирабадский р-н, ул. Ойбека, 38",
+          "licensed": "2025-05-15",
+          "note": null,
+          "phones": [],
+          "channels": []
+        },
+        {
+          "name": "Buxoro Umra Jamiyati",
+          "city": "Бухара",
+          "address": "ул. Абу Али ибн Сино, 6",
+          "licensed": "2025-05-15",
+          "note": null,
+          "phones": [],
+          "channels": []
+        }
+      ],
+      "source": "https://gov.uz/oz/religions/pages/umra-tadbirlarini-tashkil-etish-va-otkazish-faoliyati-uchun-litsenziyaga-ega-bolgan-tadbirkorlik-subyektlari-royxati"
+    }
+  ]
+}

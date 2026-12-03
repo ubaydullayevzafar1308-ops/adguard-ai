@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/cloudevent.json",
+  "title": "Конверт события Kuzatuv (CloudEvents 1.0, JSON)",
+  "description": "Общий конверт всех событий из core.outbox (раздел 6.1, 8 ТЗ). Схема поля data — в contracts/events/<type>.json.",
+  "type": "object",
+  "required": ["specversion", "id", "type", "source", "subject", "time", "data"],
+  "properties": {
+    "specversion": {"const": "1.0"},
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUIDv7 = core.outbox.id; ключ идемпотентности (core.inbox.event_id)"
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*\\.v[0-9]+$",
+      "examples": ["post.captured.v1", "ad.flagged.v1"]
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^kuzatuv(/[a-z_]+)?$",
+      "examples": ["kuzatuv/collector", "kuzatuv/classificator"]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "examples": ["post/daryo/139781"]
+    },
+    "time": {"type": "string", "format": "date-time"},
+    "datacontenttype": {"const": "application/json"},
+    "data": {"type": "object"}
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "specversion": "1.0",
+      "id": "0193a7c2-6f1e-7c4a-9b1e-2d5f0a8c3e11",
+      "type": "ad.flagged.v1",
+      "source": "kuzatuv/classificator",
+      "subject": "post/daryo/139781",
+      "time": "2026-12-03T05:31:00Z",
+      "datacontenttype": "application/json",
+      "data": {"post_id": 1024, "signal_id": 88, "score": 95, "rule_set_version": 3}
+    }
+  ]
+}

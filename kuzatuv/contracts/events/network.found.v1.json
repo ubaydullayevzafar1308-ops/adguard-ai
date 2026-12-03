@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/network.found.v1.json",
+  "title": "network.found.v1 — data",
+  "description": "graph нашёл сеть, в которой есть красный пост (раздел 7.5 п. 11 ТЗ): публикуется, когда в кластере появился красный пост или кластер с красным постом изменился. subject: cluster/<cluster_id>. Детали — graph.service.get_cluster(cluster_id). Слушает cases (привязка дел к кластеру).",
+  "type": "object",
+  "required": ["cluster_id", "post_ids"],
+  "properties": {
+    "cluster_id": {"type": "integer", "minimum": 1, "description": "graph.clusters.id"},
+    "post_ids": {"type": "array", "items": {"type": "integer", "minimum": 1}, "description": "collector.posts.id постов кластера"}
+  },
+  "examples": [
+    {"cluster_id": 7, "post_ids": [1024, 1031, 1040]}
+  ]
+}

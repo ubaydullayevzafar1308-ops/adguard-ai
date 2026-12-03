@@ -1,0 +1,2 @@
+Alembic с ветками по модулям. Применение: `alembic upgrade heads`.
+Как создать ревизию модуля — docs/CONVENTIONS.md, раздел «Миграции».

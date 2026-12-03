@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/creative.grouped.v1.json",
+  "title": "creative.grouped.v1 — data",
+  "description": "smart_search добавил пост в группу креативов (раздел 7.2, п. 4 ТЗ): найдено совпадение «та же кампания» — картинка ≥ 88 % по формуле 0.35×(1−hamming/256)+0.65×cosine(clip) или текст с Jaccard по MinHash ≥ 0.8. Публикуется для каждого нового участника группы (и для участников, перенесённых при слиянии групп). subject: group/<group_id>. Состав группы — smart_search.service.get_creative_group(group_id).",
+  "type": "object",
+  "required": ["group_id", "post_id", "similarity"],
+  "properties": {
+    "group_id": {"type": "integer", "minimum": 1, "description": "smart_search.creative_groups.id"},
+    "post_id": {"type": "integer", "minimum": 1, "description": "collector.posts.id — пост, вошедший в группу"},
+    "similarity": {"type": "number", "minimum": 0, "maximum": 1, "description": "сходство с постом группы, по которому пост присоединён: доля 0..1 (проценты / 100; для текста — Jaccard)"},
+    "kind": {"type": "string", "enum": ["image", "text"], "description": "по картинке или по тексту"},
+    "matched_post_id": {"type": ["integer", "null"], "minimum": 1, "description": "пост группы, с которым найдено совпадение"}
+  },
+  "examples": [
+    {"group_id": 7, "post_id": 1024, "similarity": 0.9549, "kind": "image", "matched_post_id": 1001},
+    {"group_id": 8, "post_id": 1030, "similarity": 0.90625, "kind": "text", "matched_post_id": 1029}
+  ]
+}

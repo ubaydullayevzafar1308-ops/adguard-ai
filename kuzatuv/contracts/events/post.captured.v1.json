@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/post.captured.v1.json",
+  "title": "post.captured.v1 — data",
+  "description": "collector сохранил новый пост (раздел 7.1, п. 3 ТЗ): сырой HTML и картинки уже в BlobStore, строка в collector.posts. subject: post/<username>/<message_id>. Детали (текст, links, media) — через collector.service.get_post(post_id).",
+  "type": "object",
+  "required": ["post_id", "channel_id", "username", "message_id"],
+  "properties": {
+    "post_id": {"type": "integer", "minimum": 1, "description": "collector.posts.id"},
+    "channel_id": {"type": "integer", "minimum": 1, "description": "collector.channels.id"},
+    "username": {"type": "string", "pattern": "^[a-z][a-z0-9_]{3,31}$", "description": "username канала в нижнем регистре"},
+    "message_id": {"type": "integer", "minimum": 1, "description": "номер сообщения в канале"},
+    "published_at": {"type": ["string", "null"], "format": "date-time"},
+    "text_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "has_reklama_mark": {"type": "boolean"}
+  },
+  "examples": [
+    {"post_id": 1024, "channel_id": 7, "username": "daryo", "message_id": 139798, "published_at": "2026-12-02T11:07:54Z", "text_sha256": "6f1c0d1f1e2a8b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4", "has_reklama_mark": false}
+  ]
+}

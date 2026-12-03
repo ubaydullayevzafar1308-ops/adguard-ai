@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/ad.flagged.v1.json",
+  "title": "ad.flagged.v1 — data",
+  "description": "classificator посчитал сигнал поста со статусом red (раздел 7.4, п. 2 ТЗ). Публикуется только когда балл или статус изменились (повторный ad.flagged с тем же баллом не шлётся). source: kuzatuv/classificator; subject: post/<username>/<message_id>. Признаки и фрагменты — через classificator.service.get_signal(signal_id).",
+  "type": "object",
+  "required": ["post_id", "signal_id", "score", "rule_set_version"],
+  "properties": {
+    "post_id": {"type": "integer", "minimum": 1, "description": "collector.posts.id"},
+    "signal_id": {"type": "integer", "minimum": 1, "description": "classificator.signals.id"},
+    "score": {"type": "number", "minimum": 0, "maximum": 100, "description": "балл сигнала 0..100 (целое)"},
+    "rule_set_version": {"type": "integer", "minimum": 1, "description": "версия knowledge.rule_sets, по которой посчитан сигнал"}
+  },
+  "examples": [
+    {"post_id": 1024, "signal_id": 88, "score": 95, "rule_set_version": 3}
+  ]
+}

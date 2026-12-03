@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/domain.status_changed.v1.json",
+  "title": "domain.status_changed.v1 — data",
+  "description": "graph сменил статус домена (раздел 7.5 ТЗ): импорт/сид заблокированного (null → blocked), зеркало заблокированного по общему трекеру (new → mirror), заблокированный отвечает (blocked → blocked_but_active), отправлен запрос (mirror → requested). Новый домен со статусом new события не порождает. subject: domain/<domain>. Слушают classificator (признак blocked_domain) и integrator.",
+  "type": "object",
+  "required": ["domain", "old_status", "new_status"],
+  "properties": {
+    "domain": {"type": "string", "minLength": 3, "description": "домен в нижнем регистре, без www."},
+    "old_status": {"type": ["string", "null"], "enum": ["new", "mirror", "requested", "blocked", "blocked_but_active", null], "description": "прежний статус; null — домена ещё не было"},
+    "new_status": {"type": "string", "enum": ["new", "mirror", "requested", "blocked", "blocked_but_active"]},
+    "mirror_of": {"type": ["string", "null"], "description": "заблокированный домен с общим трекером (для mirror)"}
+  },
+  "examples": [
+    {"domain": "luckyspin-win.example", "old_status": "new", "new_status": "mirror", "mirror_of": "luckyspin.example"},
+    {"domain": "luckyspin.example", "old_status": null, "new_status": "blocked", "mirror_of": null}
+  ]
+}

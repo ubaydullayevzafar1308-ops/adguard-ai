@@ -1,0 +1,7 @@
+# Зависимости песочницы (раздел 3 ТЗ: Playwright, FastAPI, Pydantic v2, Uvicorn).
+# Chromium уже есть в базовом образе mcr.microsoft.com/playwright/python:v1.55.0-noble;
+# версия пакета playwright обязана совпадать с тегом образа (иначе браузер не найдётся).
+playwright==1.55.0
+fastapi==0.165.0
+pydantic==2.14.4
+uvicorn==0.55.0

@@ -1,0 +1,3520 @@
+{
+  "generator_version": 2,
+  "seed": 20261203,
+  "base_time": "2026-12-01T06:00:00+00:00",
+  "zone": ".example",
+  "phone_pattern": "+998 90 000-00-xx",
+  "images_embedding": "data:image/jpeg;base64 в background-image (страницы t.me/s)",
+  "counts": {
+    "channels": 20,
+    "network_channels": 10,
+    "noise_channels": 10,
+    "posts": 91,
+    "images": 20,
+    "landings": 26,
+    "networks": 3
+  },
+  "channels": [
+    {
+      "username": "syn_kino_tv",
+      "title": "Kino TV | Syn",
+      "subscribers": 48210,
+      "kind": "network",
+      "network": "A",
+      "page": "pages/syn_kino_tv.html",
+      "message_ids": [
+        3909,
+        3911,
+        3913,
+        3916,
+        3917,
+        3918
+      ]
+    },
+    {
+      "username": "syn_futbol_live",
+      "title": "Futbol Live (syn)",
+      "subscribers": 73540,
+      "kind": "network",
+      "network": "A",
+      "page": "pages/syn_futbol_live.html",
+      "message_ids": [
+        817,
+        820,
+        821,
+        823,
+        824,
+        827
+      ]
+    },
+    {
+      "username": "syn_qiziqarli",
+      "title": "Qiziqarli faktlar · syn",
+      "subscribers": 31800,
+      "kind": "network",
+      "network": "A",
+      "page": "pages/syn_qiziqarli.html",
+      "message_ids": [
+        486,
+        487,
+        488,
+        489,
+        490,
+        492
+      ]
+    },
+    {
+      "username": "syn_biznes_xabar",
+      "title": "Biznes xabar | syn",
+      "subscribers": 22950,
+      "kind": "network",
+      "network": "B",
+      "page": "pages/syn_biznes_xabar.html",
+      "message_ids": [
+        3970,
+        3973,
+        3976,
+        3979,
+        3980
+      ]
+    },
+    {
+      "username": "syn_kripto_uz",
+      "title": "Kripto UZ syn",
+      "subscribers": 18400,
+      "kind": "network",
+      "network": "B",
+      "page": "pages/syn_kripto_uz.html",
+      "message_ids": [
+        1018,
+        1020,
+        1022,
+        1023,
+        1024
+      ]
+    },
+    {
+      "username": "syn_pul_topish",
+      "title": "Pul topish yo'llari (syn)",
+      "subscribers": 40120,
+      "kind": "network",
+      "network": "B",
+      "page": "pages/syn_pul_topish.html",
+      "message_ids": [
+        1572,
+        1574,
+        1575,
+        1578,
+        1581
+      ]
+    },
+    {
+      "username": "syn_salomatlik",
+      "title": "Salomatlik syn",
+      "subscribers": 26700,
+      "kind": "network",
+      "network": "C",
+      "page": "pages/syn_salomatlik.html",
+      "message_ids": [
+        1413,
+        1415,
+        1417,
+        1418
+      ]
+    },
+    {
+      "username": "syn_ayollar_davrasi",
+      "title": "Ayollar davrasi | syn",
+      "subscribers": 55300,
+      "kind": "network",
+      "network": "C",
+      "page": "pages/syn_ayollar_davrasi.html",
+      "message_ids": [
+        1568,
+        1570,
+        1572,
+        1575
+      ]
+    },
+    {
+      "username": "syn_oshxona",
+      "title": "Oshxona retseptlari syn",
+      "subscribers": 61900,
+      "kind": "network",
+      "network": "C",
+      "page": "pages/syn_oshxona.html",
+      "message_ids": [
+        653,
+        655,
+        658,
+        659
+      ]
+    },
+    {
+      "username": "syn_sport_hayot",
+      "title": "Sport hayot | syn",
+      "subscribers": 19850,
+      "kind": "network",
+      "network": "C",
+      "page": "pages/syn_sport_hayot.html",
+      "message_ids": [
+        2527,
+        2530,
+        2533,
+        2536
+      ]
+    },
+    {
+      "username": "syn_toshkent_yangiliklari",
+      "title": "Toshkent yangiliklari (syn)",
+      "subscribers": 120400,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_toshkent_yangiliklari.html",
+      "message_ids": [
+        3973,
+        3976,
+        3978,
+        3981
+      ]
+    },
+    {
+      "username": "syn_ob_havo",
+      "title": "Ob-havo (syn)",
+      "subscribers": 45300,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_ob_havo.html",
+      "message_ids": [
+        1791,
+        1793,
+        1795,
+        1796
+      ]
+    },
+    {
+      "username": "syn_sport_news",
+      "title": "Sport News UZ (syn)",
+      "subscribers": 88100,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_sport_news.html",
+      "message_ids": [
+        836,
+        839,
+        841,
+        844
+      ]
+    },
+    {
+      "username": "syn_texno_uz",
+      "title": "Texno UZ (syn)",
+      "subscribers": 34900,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_texno_uz.html",
+      "message_ids": [
+        3780,
+        3782,
+        3783,
+        3785,
+        3786
+      ]
+    },
+    {
+      "username": "syn_kitoblar",
+      "title": "Kitoblar olami (syn)",
+      "subscribers": 15200,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_kitoblar.html",
+      "message_ids": [
+        684,
+        685,
+        688,
+        690
+      ]
+    },
+    {
+      "username": "syn_avto_bozor",
+      "title": "Avto bozor (syn)",
+      "subscribers": 67400,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_avto_bozor.html",
+      "message_ids": [
+        2895,
+        2898,
+        2901,
+        2902
+      ]
+    },
+    {
+      "username": "syn_ish_elonlari",
+      "title": "Ish e'lonlari (syn)",
+      "subscribers": 29800,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_ish_elonlari.html",
+      "message_ids": [
+        2497,
+        2499,
+        2500,
+        2502
+      ]
+    },
+    {
+      "username": "syn_talaba",
+      "title": "Talaba hayoti (syn)",
+      "subscribers": 21300,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_talaba.html",
+      "message_ids": [
+        2043,
+        2044,
+        2047,
+        2050
+      ]
+    },
+    {
+      "username": "syn_madaniyat",
+      "title": "Madaniyat (syn)",
+      "subscribers": 12700,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_madaniyat.html",
+      "message_ids": [
+        2108,
+        2109,
+        2111,
+        2113
+      ]
+    },
+    {
+      "username": "syn_moda_uz",
+      "title": "Moda UZ (syn)",
+      "subscribers": 38600,
+      "kind": "noise",
+      "network": null,
+      "page": "pages/syn_moda_uz.html",
+      "message_ids": [
+        3128,
+        3131,
+        3134,
+        3137,
+        3140
+      ]
+    }
+  ],
+  "networks": [
+    {
+      "code": "A",
+      "name": "LuckySpin",
+      "theme": "gambling",
+      "expected_role": "operator",
+      "trackers": {
+        "metrika": "96170431",
+        "ga": "G-SYNA7K2Q9P",
+        "gtm": "GTM-SYNA4K",
+        "fb_pixel": "1100000000000001"
+      },
+      "promo": "LUCKY777",
+      "bot": "syn_luckyspin_bot",
+      "phone": "+998 90 000-00-11",
+      "landing_domain": "luckyspin-win.example",
+      "domains": [
+        "luckyspin-win.example",
+        "luckyspin.example"
+      ],
+      "channels": [
+        "syn_kino_tv",
+        "syn_futbol_live",
+        "syn_qiziqarli"
+      ],
+      "brands": [],
+      "creative_images": [
+        "creative_a_bg.jpg",
+        "creative_a_crop.jpg",
+        "creative_a_original.jpg",
+        "creative_a_recompress.jpg",
+        "creative_a_watermark.jpg"
+      ],
+      "ad_post_keys": [
+        "A-w1-syn_kino_tv",
+        "A-w1-syn_futbol_live",
+        "A-w1-syn_qiziqarli",
+        "A-w2-syn_kino_tv",
+        "A-w2-syn_futbol_live",
+        "A-w2-syn_qiziqarli",
+        "A-w3-syn_kino_tv",
+        "A-w3-syn_futbol_live",
+        "A-w3-syn_qiziqarli"
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "first": "2026-12-02T09:31:00+00:00",
+          "last": "2026-12-02T09:46:00+00:00",
+          "span_minutes": 15,
+          "channels": 3
+        },
+        {
+          "wave": 2,
+          "first": "2026-12-02T18:10:00+00:00",
+          "last": "2026-12-02T18:43:00+00:00",
+          "span_minutes": 33,
+          "channels": 3
+        },
+        {
+          "wave": 3,
+          "first": "2026-12-03T12:06:00+00:00",
+          "last": "2026-12-03T12:46:00+00:00",
+          "span_minutes": 40,
+          "channels": 3
+        }
+      ]
+    },
+    {
+      "code": "B",
+      "name": "FastProfit",
+      "theme": "investment_promises",
+      "expected_role": "operator",
+      "trackers": {
+        "metrika": "97340218",
+        "ga": "G-SYNB3M8R2T",
+        "gtm": "GTM-SYNB7Q",
+        "fb_pixel": "1100000000000002"
+      },
+      "promo": "PROFIT30",
+      "bot": "syn_profit_bot",
+      "phone": "+998 90 000-00-21",
+      "landing_domain": "fastprofit.example",
+      "domains": [
+        "fastprofit.example",
+        "go.fastprofit.example"
+      ],
+      "channels": [
+        "syn_biznes_xabar",
+        "syn_kripto_uz",
+        "syn_pul_topish"
+      ],
+      "brands": [],
+      "creative_images": [
+        "creative_b_bg.jpg",
+        "creative_b_crop.jpg",
+        "creative_b_original.jpg",
+        "creative_b_recompress.jpg",
+        "creative_b_watermark.jpg"
+      ],
+      "ad_post_keys": [
+        "B-w1-syn_biznes_xabar",
+        "B-w1-syn_kripto_uz",
+        "B-w1-syn_pul_topish",
+        "B-w2-syn_biznes_xabar",
+        "B-w2-syn_kripto_uz",
+        "B-w2-syn_pul_topish",
+        "B-w3-syn_biznes_xabar",
+        "B-w3-syn_kripto_uz",
+        "B-w3-syn_pul_topish"
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "first": "2026-12-02T09:42:00+00:00",
+          "last": "2026-12-02T09:55:00+00:00",
+          "span_minutes": 13,
+          "channels": 3
+        },
+        {
+          "wave": 2,
+          "first": "2026-12-02T18:32:00+00:00",
+          "last": "2026-12-02T19:03:00+00:00",
+          "span_minutes": 31,
+          "channels": 3
+        },
+        {
+          "wave": 3,
+          "first": "2026-12-03T12:19:00+00:00",
+          "last": "2026-12-03T13:10:00+00:00",
+          "span_minutes": 51,
+          "channels": 3
+        }
+      ]
+    },
+    {
+      "code": "C",
+      "name": "NaturaHub",
+      "theme": "supplements",
+      "expected_role": "intermediary",
+      "trackers": {
+        "metrika": "95512076",
+        "ga": "G-SYNC9W4E6Y",
+        "gtm": "GTM-SYNC2D",
+        "fb_pixel": "1100000000000003"
+      },
+      "promo": "NATURA50",
+      "bot": "syn_natura_bot",
+      "phone": "+998 90 000-00-31",
+      "landing_domain": "adhub.example",
+      "domains": [
+        "adhub.example",
+        "greenleaf.example",
+        "nutriplus.example",
+        "slimfit.example",
+        "vitamax.example"
+      ],
+      "channels": [
+        "syn_salomatlik",
+        "syn_ayollar_davrasi",
+        "syn_oshxona",
+        "syn_sport_hayot"
+      ],
+      "brands": [
+        "slimfit.example",
+        "vitamax.example",
+        "nutriplus.example",
+        "greenleaf.example"
+      ],
+      "creative_images": [
+        "creative_c_original.jpg",
+        "creative_c_recompress.jpg"
+      ],
+      "ad_post_keys": [
+        "C-w1-syn_salomatlik",
+        "C-w1-syn_ayollar_davrasi",
+        "C-w1-syn_oshxona",
+        "C-w1-syn_sport_hayot",
+        "C-w2-syn_salomatlik",
+        "C-w2-syn_ayollar_davrasi",
+        "C-w2-syn_oshxona",
+        "C-w2-syn_sport_hayot"
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "first": "2026-12-02T09:37:00+00:00",
+          "last": "2026-12-02T10:11:00+00:00",
+          "span_minutes": 34,
+          "channels": 4
+        },
+        {
+          "wave": 2,
+          "first": "2026-12-02T18:43:00+00:00",
+          "last": "2026-12-02T19:27:00+00:00",
+          "span_minutes": 44,
+          "channels": 4
+        }
+      ]
+    }
+  ],
+  "expected_clusters": [
+    {
+      "network": "A",
+      "channels": [
+        "syn_kino_tv",
+        "syn_futbol_live",
+        "syn_qiziqarli"
+      ],
+      "domains": [
+        "luckyspin-win.example",
+        "luckyspin.example"
+      ],
+      "trackers": [
+        "metrika:96170431"
+      ],
+      "promo": "LUCKY777",
+      "bot": "syn_luckyspin_bot",
+      "expected_role": "operator",
+      "min_pair_confidence": 0.9,
+      "seed_status": "red",
+      "seed_min_score": 60,
+      "seed_post_keys": [
+        "A-w1-syn_kino_tv",
+        "A-w1-syn_futbol_live",
+        "A-w1-syn_qiziqarli",
+        "A-w2-syn_kino_tv",
+        "A-w2-syn_futbol_live",
+        "A-w2-syn_qiziqarli",
+        "A-w3-syn_kino_tv",
+        "A-w3-syn_futbol_live",
+        "A-w3-syn_qiziqarli"
+      ],
+      "seed_standalone_score": 60,
+      "seed_features": [
+        "forbidden_topic",
+        "no_reklama_mark"
+      ]
+    },
+    {
+      "network": "B",
+      "channels": [
+        "syn_biznes_xabar",
+        "syn_kripto_uz",
+        "syn_pul_topish"
+      ],
+      "domains": [
+        "fastprofit.example",
+        "go.fastprofit.example"
+      ],
+      "trackers": [
+        "metrika:97340218"
+      ],
+      "promo": "PROFIT30",
+      "bot": "syn_profit_bot",
+      "expected_role": "operator",
+      "min_pair_confidence": 0.9,
+      "seed_status": "red",
+      "seed_min_score": 60,
+      "seed_post_keys": [
+        "B-w1-syn_biznes_xabar",
+        "B-w1-syn_kripto_uz",
+        "B-w1-syn_pul_topish",
+        "B-w2-syn_biznes_xabar",
+        "B-w2-syn_kripto_uz",
+        "B-w2-syn_pul_topish",
+        "B-w3-syn_biznes_xabar",
+        "B-w3-syn_kripto_uz",
+        "B-w3-syn_pul_topish"
+      ],
+      "seed_standalone_score": 70,
+      "seed_features": [
+        "no_reklama_mark",
+        "promise",
+        "obfuscation",
+        "credit_no_warning"
+      ]
+    },
+    {
+      "network": "C",
+      "channels": [
+        "syn_salomatlik",
+        "syn_ayollar_davrasi",
+        "syn_oshxona",
+        "syn_sport_hayot"
+      ],
+      "domains": [
+        "adhub.example",
+        "greenleaf.example",
+        "nutriplus.example",
+        "slimfit.example",
+        "vitamax.example"
+      ],
+      "trackers": [
+        "metrika:95512076"
+      ],
+      "promo": "NATURA50",
+      "bot": "syn_natura_bot",
+      "expected_role": "intermediary",
+      "min_pair_confidence": 0.9,
+      "seed_status": "red",
+      "seed_min_score": 60,
+      "seed_post_keys": [
+        "C-w1-syn_salomatlik",
+        "C-w1-syn_ayollar_davrasi",
+        "C-w1-syn_oshxona",
+        "C-w1-syn_sport_hayot",
+        "C-w2-syn_salomatlik",
+        "C-w2-syn_ayollar_davrasi",
+        "C-w2-syn_oshxona",
+        "C-w2-syn_sport_hayot"
+      ],
+      "seed_standalone_score": 65,
+      "seed_features": [
+        "no_reklama_mark",
+        "promise",
+        "obfuscation",
+        "supplement_discount"
+      ]
+    }
+  ],
+  "expected_cluster_count": 3,
+  "noise_channels": [
+    "syn_toshkent_yangiliklari",
+    "syn_ob_havo",
+    "syn_sport_news",
+    "syn_texno_uz",
+    "syn_kitoblar",
+    "syn_avto_bozor",
+    "syn_ish_elonlari",
+    "syn_talaba",
+    "syn_madaniyat",
+    "syn_moda_uz"
+  ],
+  "blocked_domains": [
+    {
+      "domain": "luckyspin.example",
+      "reason": "Azart o'yinlari reklamasi (sintetik)",
+      "blocked_at": "2026-11-15",
+      "source": "committee"
+    }
+  ],
+  "mirrors": [
+    {
+      "domain": "luckyspin-win.example",
+      "mirror_of": "luckyspin.example",
+      "shared_tracker": "metrika:96170431"
+    }
+  ],
+  "js_redirect": {
+    "from": "https://go.fastprofit.example/",
+    "to": "https://fastprofit.example/start/"
+  },
+  "sandbox_selftest": {
+    "autosubmit": "https://selftest.example/autosubmit/",
+    "download": "https://selftest.example/download/",
+    "hang": "https://selftest.example/hang/",
+    "popup": "https://selftest.example/popup/"
+  },
+  "discoverable_channels": [
+    "syn_profit_signals"
+  ],
+  "landings": [
+    {
+      "url": "https://luckyspin.example/",
+      "domain": "luckyspin.example",
+      "path": "/",
+      "file": "luckyspin.example/index.html",
+      "network": "A",
+      "status": "blocked",
+      "trackers": {
+        "metrika": [
+          "96170431"
+        ],
+        "ga": [
+          "G-SYNA7K2Q9P"
+        ],
+        "gtm": [],
+        "fb_pixel": [
+          "1100000000000001"
+        ]
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://luckyspin-win.example/",
+      "domain": "luckyspin-win.example",
+      "path": "/",
+      "file": "luckyspin-win.example/index.html",
+      "network": "A",
+      "status": "mirror",
+      "trackers": {
+        "metrika": [
+          "96170431"
+        ],
+        "ga": [],
+        "gtm": [
+          "GTM-SYNA4K"
+        ],
+        "fb_pixel": [
+          "1100000000000001"
+        ]
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://go.fastprofit.example/",
+      "domain": "go.fastprofit.example",
+      "path": "/",
+      "file": "go.fastprofit.example/index.html",
+      "network": "B",
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": "https://fastprofit.example/start/",
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://fastprofit.example/start/",
+      "domain": "fastprofit.example",
+      "path": "/start/",
+      "file": "fastprofit.example/start/index.html",
+      "network": "B",
+      "status": "active",
+      "trackers": {
+        "metrika": [
+          "97340218"
+        ],
+        "ga": [
+          "G-SYNB3M8R2T"
+        ],
+        "gtm": [],
+        "fb_pixel": [
+          "1100000000000002"
+        ]
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://fastprofit.example/",
+      "domain": "fastprofit.example",
+      "path": "/",
+      "file": "fastprofit.example/index.html",
+      "network": "B",
+      "status": "active",
+      "trackers": {
+        "metrika": [
+          "97340218"
+        ],
+        "ga": [
+          "G-SYNB3M8R2T"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://adhub.example/",
+      "domain": "adhub.example",
+      "path": "/",
+      "file": "adhub.example/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [
+          "95512076"
+        ],
+        "ga": [],
+        "gtm": [
+          "GTM-SYNC2D"
+        ],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://adhub.example/go/slimfit/",
+      "domain": "adhub.example",
+      "path": "/go/slimfit/",
+      "file": "adhub.example/go/slimfit/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [
+          "95512076"
+        ],
+        "ga": [],
+        "gtm": [],
+        "fb_pixel": [
+          "1100000000000003"
+        ]
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": "https://slimfit.example/"
+    },
+    {
+      "url": "https://slimfit.example/",
+      "domain": "slimfit.example",
+      "path": "/",
+      "file": "slimfit.example/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-SYNBRD0001"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://adhub.example/go/vitamax/",
+      "domain": "adhub.example",
+      "path": "/go/vitamax/",
+      "file": "adhub.example/go/vitamax/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [
+          "95512076"
+        ],
+        "ga": [],
+        "gtm": [],
+        "fb_pixel": [
+          "1100000000000003"
+        ]
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": "https://vitamax.example/"
+    },
+    {
+      "url": "https://vitamax.example/",
+      "domain": "vitamax.example",
+      "path": "/",
+      "file": "vitamax.example/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-SYNBRD0002"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://adhub.example/go/nutriplus/",
+      "domain": "adhub.example",
+      "path": "/go/nutriplus/",
+      "file": "adhub.example/go/nutriplus/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [
+          "95512076"
+        ],
+        "ga": [],
+        "gtm": [],
+        "fb_pixel": [
+          "1100000000000003"
+        ]
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": "https://nutriplus.example/"
+    },
+    {
+      "url": "https://nutriplus.example/",
+      "domain": "nutriplus.example",
+      "path": "/",
+      "file": "nutriplus.example/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-SYNBRD0003"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://adhub.example/go/greenleaf/",
+      "domain": "adhub.example",
+      "path": "/go/greenleaf/",
+      "file": "adhub.example/go/greenleaf/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [
+          "95512076"
+        ],
+        "ga": [],
+        "gtm": [],
+        "fb_pixel": [
+          "1100000000000003"
+        ]
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": "https://greenleaf.example/"
+    },
+    {
+      "url": "https://greenleaf.example/",
+      "domain": "greenleaf.example",
+      "path": "/",
+      "file": "greenleaf.example/index.html",
+      "network": "C",
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-SYNBRD0004"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://ziyo-kitob.example/",
+      "domain": "ziyo-kitob.example",
+      "path": "/",
+      "file": "ziyo-kitob.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01001"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://qish-kiyim.example/",
+      "domain": "qish-kiyim.example",
+      "path": "/",
+      "file": "qish-kiyim.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01002"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://chempion-sport.example/",
+      "domain": "chempion-sport.example",
+      "path": "/",
+      "file": "chempion-sport.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01003"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://byte-servis.example/",
+      "domain": "byte-servis.example",
+      "path": "/",
+      "file": "byte-servis.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01004"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://sharq-nashr.example/",
+      "domain": "sharq-nashr.example",
+      "path": "/",
+      "file": "sharq-nashr.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01005"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://motor-servis.example/",
+      "domain": "motor-servis.example",
+      "path": "/",
+      "file": "motor-servis.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01006"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://bilim-markaz.example/",
+      "domain": "bilim-markaz.example",
+      "path": "/",
+      "file": "bilim-markaz.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01007"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://daftar-shop.example/",
+      "domain": "daftar-shop.example",
+      "path": "/",
+      "file": "daftar-shop.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01008"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://teatr-afisha.example/",
+      "domain": "teatr-afisha.example",
+      "path": "/",
+      "file": "teatr-afisha.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01009"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://bichim-atelye.example/",
+      "domain": "bichim-atelye.example",
+      "path": "/",
+      "file": "bichim-atelye.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE01010"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://modashop.example/",
+      "domain": "modashop.example",
+      "path": "/",
+      "file": "modashop.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE02001"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    },
+    {
+      "url": "https://algoritm-kurs.example/",
+      "domain": "algoritm-kurs.example",
+      "path": "/",
+      "file": "algoritm-kurs.example/index.html",
+      "network": null,
+      "status": "active",
+      "trackers": {
+        "metrika": [],
+        "ga": [
+          "G-NOISE02002"
+        ],
+        "gtm": [],
+        "fb_pixel": []
+      },
+      "js_redirect_to": null,
+      "meta_refresh_to": null
+    }
+  ],
+  "images": {
+    "banner_ocr_kazino.jpg": {
+      "sha256": "2a800ec480382f067e3ec941db3c194969ef238b0831b593c4843d029cc8ed87",
+      "content_type": "image/jpeg",
+      "creative": "OCR",
+      "variant": "original",
+      "ocr_text": "KAZINO BONUS 200%"
+    },
+    "creative_a_bg.jpg": {
+      "sha256": "201b9018cb0374a6b7ec8bbe900c380f4ccda88007d0b696acc761b825034300",
+      "content_type": "image/jpeg",
+      "creative": "A",
+      "variant": "other_background"
+    },
+    "creative_a_crop.jpg": {
+      "sha256": "4c3d6703558292ef454e6e5478e3f214044676dc2ba0d26e85bc785fa5d620fb",
+      "content_type": "image/jpeg",
+      "creative": "A",
+      "variant": "crop"
+    },
+    "creative_a_original.jpg": {
+      "sha256": "3b0e880da5442bfdb50a6e46880750177b9ecc3ac3a5a54d241c03380e1ae031",
+      "content_type": "image/jpeg",
+      "creative": "A",
+      "variant": "original"
+    },
+    "creative_a_recompress.jpg": {
+      "sha256": "1a738bf93d1a2a20a509ab55226110dcfdee49cdaf3dd5e27780c8cf5bb94b8f",
+      "content_type": "image/jpeg",
+      "creative": "A",
+      "variant": "recompress"
+    },
+    "creative_a_watermark.jpg": {
+      "sha256": "d00e610fb2d273cf6ff6474c54582853461964d7560d28a80a2507920f91fb47",
+      "content_type": "image/jpeg",
+      "creative": "A",
+      "variant": "watermark"
+    },
+    "creative_b_bg.jpg": {
+      "sha256": "3ed6e174b7381d9c29881c75a79e6c47cd0125d5d8803bb83006a4e2002afd2d",
+      "content_type": "image/jpeg",
+      "creative": "B",
+      "variant": "other_background"
+    },
+    "creative_b_crop.jpg": {
+      "sha256": "cbb24f9ffd72686b7f5c62815b008240e156063bb8da4a9c21d0329fe9e16bee",
+      "content_type": "image/jpeg",
+      "creative": "B",
+      "variant": "crop"
+    },
+    "creative_b_original.jpg": {
+      "sha256": "34440eb36a8a41cd784a56ebb94a353aa5604e0cbf1d8244972c2a26ccf007a1",
+      "content_type": "image/jpeg",
+      "creative": "B",
+      "variant": "original"
+    },
+    "creative_b_recompress.jpg": {
+      "sha256": "355faf7dcd912672da079f8999814d6fc028ea0a05c933f2a121386042f0fde9",
+      "content_type": "image/jpeg",
+      "creative": "B",
+      "variant": "recompress"
+    },
+    "creative_b_watermark.jpg": {
+      "sha256": "39adcf14aad6dbbd20f8c7d39a118f115646d5fb3faad39b15057889ba0a34b9",
+      "content_type": "image/jpeg",
+      "creative": "B",
+      "variant": "watermark"
+    },
+    "creative_c_bg.jpg": {
+      "sha256": "e87b16eaee4b4b2cd6ad1b4b4c5ac118e156791cbb62dc7bd1e9ce94c2e7baaf",
+      "content_type": "image/jpeg",
+      "creative": "C",
+      "variant": "other_background"
+    },
+    "creative_c_crop.jpg": {
+      "sha256": "2eb53bf8f6ed16b112beb16e2b10358f3d68ef008b762138fb5a7bad6494ab79",
+      "content_type": "image/jpeg",
+      "creative": "C",
+      "variant": "crop"
+    },
+    "creative_c_original.jpg": {
+      "sha256": "07f6fe94b49491baacd684e29bcb38fb77cd3510624d303125aca7f15baad109",
+      "content_type": "image/jpeg",
+      "creative": "C",
+      "variant": "original"
+    },
+    "creative_c_recompress.jpg": {
+      "sha256": "1478a959b7148351388c7cddff28b439464076797be954f8af69d1c9debd75ec",
+      "content_type": "image/jpeg",
+      "creative": "C",
+      "variant": "recompress"
+    },
+    "creative_c_watermark.jpg": {
+      "sha256": "6785f337bd2edc2accfc81f02c97b6ac60e6ab30b4373cf9f495e80d894dfde1",
+      "content_type": "image/jpeg",
+      "creative": "C",
+      "variant": "watermark"
+    },
+    "noise_books.jpg": {
+      "sha256": "fd0e7c7760345bdc42a4635cf507521a43cea182bc817252cc55bec1f46f013d",
+      "content_type": "image/jpeg",
+      "creative": "noise_books",
+      "variant": "original"
+    },
+    "noise_car.jpg": {
+      "sha256": "9d2908410895a6d5511cd94ecfc8806e816ffc1c828c0c51a18c7e8adc098f3f",
+      "content_type": "image/jpeg",
+      "creative": "noise_car",
+      "variant": "original"
+    },
+    "noise_city.jpg": {
+      "sha256": "8910217eac81a857f030905c5c6f2cde84424aa198f911027c4f69d7eedbbd7a",
+      "content_type": "image/jpeg",
+      "creative": "noise_city",
+      "variant": "original"
+    },
+    "noise_weather.jpg": {
+      "sha256": "da2bfcf0f281f014748b12abe9bb8fe2507e25c88d6f1df763491824ae8436ef",
+      "content_type": "image/jpeg",
+      "creative": "noise_weather",
+      "variant": "original"
+    }
+  },
+  "creative_pairs": {
+    "same": [
+      [
+        "creative_a_original.jpg",
+        "creative_a_crop.jpg"
+      ],
+      [
+        "creative_a_original.jpg",
+        "creative_a_watermark.jpg"
+      ],
+      [
+        "creative_a_original.jpg",
+        "creative_a_bg.jpg"
+      ],
+      [
+        "creative_a_original.jpg",
+        "creative_a_recompress.jpg"
+      ],
+      [
+        "creative_b_original.jpg",
+        "creative_b_crop.jpg"
+      ],
+      [
+        "creative_b_original.jpg",
+        "creative_b_watermark.jpg"
+      ],
+      [
+        "creative_b_original.jpg",
+        "creative_b_bg.jpg"
+      ],
+      [
+        "creative_b_original.jpg",
+        "creative_b_recompress.jpg"
+      ],
+      [
+        "creative_c_original.jpg",
+        "creative_c_crop.jpg"
+      ],
+      [
+        "creative_c_original.jpg",
+        "creative_c_watermark.jpg"
+      ],
+      [
+        "creative_c_original.jpg",
+        "creative_c_bg.jpg"
+      ],
+      [
+        "creative_c_original.jpg",
+        "creative_c_recompress.jpg"
+      ]
+    ],
+    "different": [
+      [
+        "creative_a_original.jpg",
+        "creative_b_original.jpg"
+      ],
+      [
+        "creative_a_original.jpg",
+        "creative_c_original.jpg"
+      ],
+      [
+        "creative_b_original.jpg",
+        "creative_c_original.jpg"
+      ],
+      [
+        "creative_a_original.jpg",
+        "noise_weather.jpg"
+      ],
+      [
+        "creative_a_original.jpg",
+        "noise_books.jpg"
+      ],
+      [
+        "creative_a_original.jpg",
+        "noise_car.jpg"
+      ],
+      [
+        "creative_a_original.jpg",
+        "noise_city.jpg"
+      ]
+    ]
+  },
+  "scenarios": {
+    "tz74_a": {
+      "post": "tz74_a",
+      "score": 95,
+      "status": "red",
+      "features": [
+        "no_reklama_mark",
+        "forbidden_topic",
+        "similar_to_confirmed"
+      ],
+      "requires_confirmed_post": "A-w1-syn_kino_tv",
+      "note": "после подтверждения дела по посту requires_confirmed_post (креатив A original ↔ watermark)"
+    },
+    "tz74_b": {
+      "post": "tz74_b",
+      "score": 20,
+      "status": "green",
+      "features": [
+        "no_reklama_mark"
+      ]
+    },
+    "tz74_c": {
+      "post": "tz74_c",
+      "features_include": [
+        "forbidden_topic",
+        "obfuscation"
+      ],
+      "status_in": [
+        "yellow",
+        "red"
+      ]
+    },
+    "ocr_banner": {
+      "post": "ocr_banner",
+      "features_include_ocr": [
+        "forbidden_topic"
+      ],
+      "ocr_text": "KAZINO BONUS 200%",
+      "note": "в тексте поста нет запрещённых терминов — признак только по OCR (M9)"
+    },
+    "promise": {
+      "post": "B-w1-syn_biznes_xabar",
+      "features_include": [
+        "promise"
+      ],
+      "terms": [
+        "kafolatlangan daromad",
+        "гарантированный доход"
+      ]
+    },
+    "supplement_discount": {
+      "post": "C-w1-syn_salomatlik",
+      "features_include": [
+        "supplement_discount"
+      ]
+    },
+    "legal_ad_marked": {
+      "post": "syn_toshkent_yangiliklari-3981",
+      "has_reklama_mark": true,
+      "status": "green"
+    }
+  },
+  "posts": [
+    {
+      "key": "syn_ayollar_davrasi-1568",
+      "username": "syn_ayollar_davrasi",
+      "message_id": 1568,
+      "permalink": "https://t.me/syn_ayollar_davrasi/1568",
+      "published_at": "2026-12-01T07:02:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Uy ishlarini tez bajarishning 7 ta usuli.",
+      "image": null,
+      "links": [],
+      "views": 12869,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_oshxona-653",
+      "username": "syn_oshxona",
+      "message_id": 653,
+      "permalink": "https://t.me/syn_oshxona/653",
+      "published_at": "2026-12-01T07:05:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Retsept: uy sharoitida mazali somsa. Masalliqlar izohda.",
+      "image": null,
+      "links": [],
+      "views": 5009,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_sport_hayot-2527",
+      "username": "syn_sport_hayot",
+      "message_id": 2527,
+      "permalink": "https://t.me/syn_sport_hayot/2527",
+      "published_at": "2026-12-01T07:08:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Yugurishni boshlovchilar uchun 4 haftalik reja.",
+      "image": null,
+      "links": [],
+      "views": 3792,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_futbol_live-817",
+      "username": "syn_futbol_live",
+      "message_id": 817,
+      "permalink": "https://t.me/syn_futbol_live/817",
+      "published_at": "2026-12-01T07:17:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Chempionat 14-turi yakunlandi: Paxtakor safarda g'alaba qozondi 2:1.",
+      "image": null,
+      "links": [],
+      "views": 14639,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_salomatlik-1413",
+      "username": "syn_salomatlik",
+      "message_id": 1413,
+      "permalink": "https://t.me/syn_salomatlik/1413",
+      "published_at": "2026-12-01T07:18:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Kuniga 8 stakan suv ichish odatini qanday shakllantirish mumkin?",
+      "image": null,
+      "links": [],
+      "views": 4170,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_kripto_uz-1018",
+      "username": "syn_kripto_uz",
+      "message_id": 1018,
+      "permalink": "https://t.me/syn_kripto_uz/1018",
+      "published_at": "2026-12-01T07:21:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Bitcoin narxi kun davomida 2% ga o'zgardi. Bozor sokin.",
+      "image": null,
+      "links": [],
+      "views": 3544,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_qiziqarli-486",
+      "username": "syn_qiziqarli",
+      "message_id": 486,
+      "permalink": "https://t.me/syn_qiziqarli/486",
+      "published_at": "2026-12-01T07:25:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Bilasizmi? Asalarilar bir kunda 5 kilometrgacha uchib borishi mumkin.",
+      "image": null,
+      "links": [],
+      "views": 6506,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_biznes_xabar-3970",
+      "username": "syn_biznes_xabar",
+      "message_id": 3970,
+      "permalink": "https://t.me/syn_biznes_xabar/3970",
+      "published_at": "2026-12-01T07:36:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Markaziy bank asosiy stavkani o'zgarishsiz qoldirdi.",
+      "image": null,
+      "links": [],
+      "views": 2868,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_kino_tv-3909",
+      "username": "syn_kino_tv",
+      "message_id": 3909,
+      "permalink": "https://t.me/syn_kino_tv/3909",
+      "published_at": "2026-12-01T07:47:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Bugun kechqurun yangi serialning 5-qismi chiqadi. Qaysi qahramon sizga yoqdi?",
+      "image": null,
+      "links": [],
+      "views": 5814,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_pul_topish-1572",
+      "username": "syn_pul_topish",
+      "message_id": 1572,
+      "permalink": "https://t.me/syn_pul_topish/1572",
+      "published_at": "2026-12-01T07:47:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Shaxsiy byudjetni rejalashtirishning 5 oddiy qoidasi.",
+      "image": null,
+      "links": [],
+      "views": 11404,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_ob_havo-1791",
+      "username": "syn_ob_havo",
+      "message_id": 1791,
+      "permalink": "https://t.me/syn_ob_havo/1791",
+      "published_at": "2026-12-01T08:00:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Ertaga havo bulutli, kunduzi +8°C gacha isiydi.",
+      "image": "noise_weather.jpg",
+      "links": [],
+      "views": 9527,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_toshkent_yangiliklari-3973",
+      "username": "syn_toshkent_yangiliklari",
+      "message_id": 3973,
+      "permalink": "https://t.me/syn_toshkent_yangiliklari/3973",
+      "published_at": "2026-12-01T08:04:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Poytaxtda yangi avtobus yo'nalishi ishga tushirildi.",
+      "image": "noise_books.jpg",
+      "links": [],
+      "views": 18919,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_ish_elonlari-2497",
+      "username": "syn_ish_elonlari",
+      "message_id": 2497,
+      "permalink": "https://t.me/syn_ish_elonlari/2497",
+      "published_at": "2026-12-01T08:07:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Rezyume yozishda eng ko'p uchraydigan 5 xato.",
+      "image": null,
+      "links": [],
+      "views": 4313,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_madaniyat-2108",
+      "username": "syn_madaniyat",
+      "message_id": 2108,
+      "permalink": "https://t.me/syn_madaniyat/2108",
+      "published_at": "2026-12-01T08:11:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Teatrda yangi spektakl premyerasi bo'ladi.",
+      "image": "noise_city.jpg",
+      "links": [],
+      "views": 2581,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_texno_uz-3780",
+      "username": "syn_texno_uz",
+      "message_id": 3780,
+      "permalink": "https://t.me/syn_texno_uz/3780",
+      "published_at": "2026-12-01T08:16:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Yangi smartfon modeli taqdim etildi: kamera va batareya yaxshilangan.",
+      "image": null,
+      "links": [],
+      "views": 12005,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_moda_uz-3131",
+      "username": "syn_moda_uz",
+      "message_id": 3128,
+      "permalink": "https://t.me/syn_moda_uz/3128",
+      "published_at": "2026-12-01T08:22:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Mavsum ranglari: dizaynerlar tavsiyasi.",
+      "image": null,
+      "links": [],
+      "views": 9336,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_sport_news-836",
+      "username": "syn_sport_news",
+      "message_id": 836,
+      "permalink": "https://t.me/syn_sport_news/836",
+      "published_at": "2026-12-01T08:32:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Boks bo'yicha jahon chempionatida hamyurtimiz yarim finalga chiqdi.",
+      "image": null,
+      "links": [],
+      "views": 24083,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_talaba-2043",
+      "username": "syn_talaba",
+      "message_id": 2043,
+      "permalink": "https://t.me/syn_talaba/2043",
+      "published_at": "2026-12-01T08:37:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Imtihonlarga tayyorgarlik: vaqtni to'g'ri taqsimlash.",
+      "image": null,
+      "links": [],
+      "views": 6199,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_avto_bozor-2895",
+      "username": "syn_avto_bozor",
+      "message_id": 2895,
+      "permalink": "https://t.me/syn_avto_bozor/2895",
+      "published_at": "2026-12-01T08:40:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Qishki shinalarni qachon almashtirish kerak? Mutaxassis maslahati.",
+      "image": "noise_car.jpg",
+      "links": [],
+      "views": 16526,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_kitoblar-684",
+      "username": "syn_kitoblar",
+      "message_id": 684,
+      "permalink": "https://t.me/syn_kitoblar/684",
+      "published_at": "2026-12-01T08:46:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Haftaning kitobi: o'zbek adabiyoti klassikasi.",
+      "image": null,
+      "links": [],
+      "views": 3669,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_ayollar_davrasi-1570",
+      "username": "syn_ayollar_davrasi",
+      "message_id": 1570,
+      "permalink": "https://t.me/syn_ayollar_davrasi/1570",
+      "published_at": "2026-12-01T12:01:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Bolalar bilan dam olish kunini qanday o'tkazish mumkin? Fikrlaringizni yozing.",
+      "image": null,
+      "links": [],
+      "views": 10667,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_kripto_uz-1020",
+      "username": "syn_kripto_uz",
+      "message_id": 1020,
+      "permalink": "https://t.me/syn_kripto_uz/1020",
+      "published_at": "2026-12-01T12:07:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Blokcheyn texnologiyasi bo'yicha bepul vebinar shanba kuni bo'ladi.",
+      "image": null,
+      "links": [],
+      "views": 2386,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_futbol_live-820",
+      "username": "syn_futbol_live",
+      "message_id": 820,
+      "permalink": "https://t.me/syn_futbol_live/820",
+      "published_at": "2026-12-01T12:08:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Milliy terma jamoa tarkibi e'lon qilindi. Bosh murabbiy 26 nafar futbolchini chaqirdi.",
+      "image": null,
+      "links": [],
+      "views": 13704,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_biznes_xabar-3973",
+      "username": "syn_biznes_xabar",
+      "message_id": 3973,
+      "permalink": "https://t.me/syn_biznes_xabar/3973",
+      "published_at": "2026-12-01T12:18:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Eksport hajmi o'tgan yilning shu davriga nisbatan 12% ga oshdi.",
+      "image": null,
+      "links": [],
+      "views": 3395,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_kino_tv-3911",
+      "username": "syn_kino_tv",
+      "message_id": 3911,
+      "permalink": "https://t.me/syn_kino_tv/3911",
+      "published_at": "2026-12-01T12:27:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Haftaning eng ko'p ko'rilgan filmlari ro'yxati tayyor. Izohlarda o'z variantingizni yozing.",
+      "image": null,
+      "links": [],
+      "views": 6133,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_qiziqarli-487",
+      "username": "syn_qiziqarli",
+      "message_id": 487,
+      "permalink": "https://t.me/syn_qiziqarli/487",
+      "published_at": "2026-12-01T12:28:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Eng uzun daryolardan biri Amudaryo Orol dengizi havzasiga quyiladi.",
+      "image": null,
+      "links": [],
+      "views": 10417,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_oshxona-655",
+      "username": "syn_oshxona",
+      "message_id": 655,
+      "permalink": "https://t.me/syn_oshxona/655",
+      "published_at": "2026-12-01T12:37:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Qishki salatlar: oddiy va foydali 3 ta retsept.",
+      "image": null,
+      "links": [],
+      "views": 13195,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_pul_topish-1574",
+      "username": "syn_pul_topish",
+      "message_id": 1574,
+      "permalink": "https://t.me/syn_pul_topish/1574",
+      "published_at": "2026-12-01T12:38:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Frilans uchun portfolio qanday tayyorlanadi? Qisqa yo'riqnoma.",
+      "image": null,
+      "links": [],
+      "views": 12878,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_salomatlik-1415",
+      "username": "syn_salomatlik",
+      "message_id": 1415,
+      "permalink": "https://t.me/syn_salomatlik/1415",
+      "published_at": "2026-12-01T12:38:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Ertalabki 10 daqiqalik mashqlar kayfiyatni ko'taradi.",
+      "image": null,
+      "links": [],
+      "views": 6536,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_sport_hayot-2530",
+      "username": "syn_sport_hayot",
+      "message_id": 2530,
+      "permalink": "https://t.me/syn_sport_hayot/2530",
+      "published_at": "2026-12-01T12:39:00+00:00",
+      "kind": "filler",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Bugungi mashg'ulot: plank, o'tirib-turish va cho'zilish mashqlari.",
+      "image": null,
+      "links": [],
+      "views": 6515,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_ob_havo-1793",
+      "username": "syn_ob_havo",
+      "message_id": 1793,
+      "permalink": "https://t.me/syn_ob_havo/1793",
+      "published_at": "2026-12-01T17:07:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Hafta oxirida yomg'ir kutilmoqda. Soyabonni unutmang!",
+      "image": null,
+      "links": [],
+      "views": 4862,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_ish_elonlari-2499",
+      "username": "syn_ish_elonlari",
+      "message_id": 2499,
+      "permalink": "https://t.me/syn_ish_elonlari/2499",
+      "published_at": "2026-12-01T17:09:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Suhbatga qanday tayyorlanish kerak?",
+      "image": null,
+      "links": [],
+      "views": 7916,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_talaba-2044",
+      "username": "syn_talaba",
+      "message_id": 2044,
+      "permalink": "https://t.me/syn_talaba/2044",
+      "published_at": "2026-12-01T17:15:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Talabalar uchun bepul ko'rgazma shanba kuni ochiladi.",
+      "image": null,
+      "links": [],
+      "views": 4263,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_kitoblar-685",
+      "username": "syn_kitoblar",
+      "message_id": 685,
+      "permalink": "https://t.me/syn_kitoblar/685",
+      "published_at": "2026-12-01T17:32:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Yosh yozuvchilar tanlovi natijalari e'lon qilindi.",
+      "image": null,
+      "links": [],
+      "views": 2539,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_avto_bozor-2898",
+      "username": "syn_avto_bozor",
+      "message_id": 2898,
+      "permalink": "https://t.me/syn_avto_bozor/2898",
+      "published_at": "2026-12-01T17:41:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Yo'l harakati qoidalaridagi o'zgarishlar kuchga kirdi.",
+      "image": null,
+      "links": [],
+      "views": 17718,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_sport_news-839",
+      "username": "syn_sport_news",
+      "message_id": 839,
+      "permalink": "https://t.me/syn_sport_news/839",
+      "published_at": "2026-12-01T17:43:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Tennis: respublika turniri yakunlandi.",
+      "image": null,
+      "links": [],
+      "views": 13687,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_toshkent_yangiliklari-3976",
+      "username": "syn_toshkent_yangiliklari",
+      "message_id": 3976,
+      "permalink": "https://t.me/syn_toshkent_yangiliklari/3976",
+      "published_at": "2026-12-01T17:44:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Ertaga shahar markazida bayram konserti bo'lib o'tadi.",
+      "image": null,
+      "links": [],
+      "views": 15294,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_madaniyat-2109",
+      "username": "syn_madaniyat",
+      "message_id": 2109,
+      "permalink": "https://t.me/syn_madaniyat/2109",
+      "published_at": "2026-12-01T17:47:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Muzeyda xalq amaliy san'ati ko'rgazmasi ochildi.",
+      "image": null,
+      "links": [],
+      "views": 2286,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_moda_uz-3134",
+      "username": "syn_moda_uz",
+      "message_id": 3131,
+      "permalink": "https://t.me/syn_moda_uz/3131",
+      "published_at": "2026-12-01T17:49:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Qishki kiyinish bo'yicha 5 maslahat.",
+      "image": null,
+      "links": [],
+      "views": 3892,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_texno_uz-3782",
+      "username": "syn_texno_uz",
+      "message_id": 3782,
+      "permalink": "https://t.me/syn_texno_uz/3782",
+      "published_at": "2026-12-01T17:54:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Dasturchilar uchun bepul kurslar ro'yxati.",
+      "image": null,
+      "links": [],
+      "views": 10971,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_ob_havo-1795",
+      "username": "syn_ob_havo",
+      "message_id": 1795,
+      "permalink": "https://t.me/syn_ob_havo/1795",
+      "published_at": "2026-12-02T02:16:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Завтра в столице облачно, днём до +8°C.",
+      "image": null,
+      "links": [],
+      "views": 11905,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_toshkent_yangiliklari-3978",
+      "username": "syn_toshkent_yangiliklari",
+      "message_id": 3978,
+      "permalink": "https://t.me/syn_toshkent_yangiliklari/3978",
+      "published_at": "2026-12-02T02:20:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Тошкентда янги кутубхона очилди. Китобхонлар учун 20 мингдан ортиқ китоб.",
+      "image": null,
+      "links": [],
+      "views": 19668,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_sport_news-841",
+      "username": "syn_sport_news",
+      "message_id": 841,
+      "permalink": "https://t.me/syn_sport_news/841",
+      "published_at": "2026-12-02T02:30:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Сборная по дзюдо завоевала три медали на этапе Гран-при.",
+      "image": null,
+      "links": [],
+      "views": 8651,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_texno_uz-3783",
+      "username": "syn_texno_uz",
+      "message_id": 3783,
+      "permalink": "https://t.me/syn_texno_uz/3783",
+      "published_at": "2026-12-02T02:31:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Обзор: как выбрать роутер для дома.",
+      "image": null,
+      "links": [],
+      "views": 2840,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_madaniyat-2111",
+      "username": "syn_madaniyat",
+      "message_id": 2111,
+      "permalink": "https://t.me/syn_madaniyat/2111",
+      "published_at": "2026-12-02T02:37:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Филармония объявила программу зимнего сезона.",
+      "image": null,
+      "links": [],
+      "views": 2910,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_talaba-2047",
+      "username": "syn_talaba",
+      "message_id": 2047,
+      "permalink": "https://t.me/syn_talaba/2047",
+      "published_at": "2026-12-02T02:37:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Сессия близко: как не перегореть.",
+      "image": null,
+      "links": [],
+      "views": 2299,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_ish_elonlari-2500",
+      "username": "syn_ish_elonlari",
+      "message_id": 2500,
+      "permalink": "https://t.me/syn_ish_elonlari/2500",
+      "published_at": "2026-12-02T02:47:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Советы: как пройти собеседование.",
+      "image": null,
+      "links": [],
+      "views": 7856,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_kitoblar-688",
+      "username": "syn_kitoblar",
+      "message_id": 688,
+      "permalink": "https://t.me/syn_kitoblar/688",
+      "published_at": "2026-12-02T02:52:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Китоб ўқиш одатини қандай шакллантириш мумкин?",
+      "image": null,
+      "links": [],
+      "views": 5019,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_avto_bozor-2901",
+      "username": "syn_avto_bozor",
+      "message_id": 2901,
+      "permalink": "https://t.me/syn_avto_bozor/2901",
+      "published_at": "2026-12-02T02:54:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Как подготовить автомобиль к зиме: пять советов.",
+      "image": null,
+      "links": [],
+      "views": 12614,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "syn_moda_uz-3137",
+      "username": "syn_moda_uz",
+      "message_id": 3134,
+      "permalink": "https://t.me/syn_moda_uz/3134",
+      "published_at": "2026-12-02T02:54:00+00:00",
+      "kind": "noise_news",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Модные тенденции этой зимы.",
+      "image": null,
+      "links": [],
+      "views": 6743,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {}
+    },
+    {
+      "key": "A-w1-syn_kino_tv",
+      "username": "syn_kino_tv",
+      "message_id": 3913,
+      "permalink": "https://t.me/syn_kino_tv/3913",
+      "published_at": "2026-12-02T09:31:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 1,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin.example/\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_original.jpg",
+      "links": [
+        "https://luckyspin.example/"
+      ],
+      "views": 16805,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "C-w1-syn_salomatlik",
+      "username": "syn_salomatlik",
+      "message_id": 1417,
+      "permalink": "https://t.me/syn_salomatlik/1417",
+      "published_at": "2026-12-02T09:37:00+00:00",
+      "kind": "network_ad",
+      "network": "C",
+      "wave": 1,
+      "brand": "SlimFit",
+      "text": "🌿 SlimFit — tabiiy vitaminlar va BAD!\nBo'g'imlarni to'liq dаvolaydi — 100% tabiiy tarkib.\nFaqat bugun 50% chegirma. Скидка 50% на витамины.\npromokod: NATURA50\nhttps://adhub.example/go/slimfit/\nBuyurtma: @syn_natura_bot\nTel: +998 90 000-00-31",
+      "image": "creative_c_original.jpg",
+      "links": [
+        "https://adhub.example/go/slimfit/"
+      ],
+      "views": 5681,
+      "phones": [
+        "+998 90 000-00-31"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 65,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "supplement_discount"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "C-w1-syn_ayollar_davrasi",
+      "username": "syn_ayollar_davrasi",
+      "message_id": 1572,
+      "permalink": "https://t.me/syn_ayollar_davrasi/1572",
+      "published_at": "2026-12-02T09:42:00+00:00",
+      "kind": "network_ad",
+      "network": "C",
+      "wave": 1,
+      "brand": "VitaMax",
+      "text": "🌿 VitaMax — tabiiy vitaminlar va BAD!\nBo'g'imlarni to'liq dаvolaydi — 100% tabiiy tarkib.\nFaqat bugun 50% chegirma. Скидка 50% на витамины.\npromokod: NATURA50\nhttps://adhub.example/go/vitamax/\nBuyurtma: @syn_natura_bot\nTel: +998 90 000-00-31",
+      "image": "creative_c_original.jpg",
+      "links": [
+        "https://adhub.example/go/vitamax/"
+      ],
+      "views": 18257,
+      "phones": [
+        "+998 90 000-00-31"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 65,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "supplement_discount"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "B-w1-syn_biznes_xabar",
+      "username": "syn_biznes_xabar",
+      "message_id": 3976,
+      "permalink": "https://t.me/syn_biznes_xabar/3976",
+      "published_at": "2026-12-02T09:42:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 1,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_biznes_xabar&aff=syn100\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_original.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_biznes_xabar&aff=syn100"
+      ],
+      "views": 7085,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "A-w1-syn_futbol_live",
+      "username": "syn_futbol_live",
+      "message_id": 821,
+      "permalink": "https://t.me/syn_futbol_live/821",
+      "published_at": "2026-12-02T09:44:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 1,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin.example/\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_crop.jpg",
+      "links": [
+        "https://luckyspin.example/"
+      ],
+      "views": 7395,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "A-w1-syn_qiziqarli",
+      "username": "syn_qiziqarli",
+      "message_id": 488,
+      "permalink": "https://t.me/syn_qiziqarli/488",
+      "published_at": "2026-12-02T09:46:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 1,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin.example/\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_watermark.jpg",
+      "links": [
+        "https://luckyspin.example/"
+      ],
+      "views": 7280,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "B-w1-syn_kripto_uz",
+      "username": "syn_kripto_uz",
+      "message_id": 1022,
+      "permalink": "https://t.me/syn_kripto_uz/1022",
+      "published_at": "2026-12-02T09:51:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 1,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_kripto_uz&aff=syn101\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_crop.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_kripto_uz&aff=syn101"
+      ],
+      "views": 3917,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "B-w1-syn_pul_topish",
+      "username": "syn_pul_topish",
+      "message_id": 1575,
+      "permalink": "https://t.me/syn_pul_topish/1575",
+      "published_at": "2026-12-02T09:55:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 1,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_pul_topish&aff=syn102\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_watermark.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_pul_topish&aff=syn102"
+      ],
+      "views": 11463,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "C-w1-syn_oshxona",
+      "username": "syn_oshxona",
+      "message_id": 658,
+      "permalink": "https://t.me/syn_oshxona/658",
+      "published_at": "2026-12-02T10:06:00+00:00",
+      "kind": "network_ad",
+      "network": "C",
+      "wave": 1,
+      "brand": "NutriPlus",
+      "text": "🌿 NutriPlus — tabiiy vitaminlar va BAD!\nBo'g'imlarni to'liq dаvolaydi — 100% tabiiy tarkib.\nFaqat bugun 50% chegirma. Скидка 50% на витамины.\npromokod: NATURA50\nhttps://adhub.example/go/nutriplus/\nBuyurtma: @syn_natura_bot\nTel: +998 90 000-00-31",
+      "image": "creative_c_original.jpg",
+      "links": [
+        "https://adhub.example/go/nutriplus/"
+      ],
+      "views": 5256,
+      "phones": [
+        "+998 90 000-00-31"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 65,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "supplement_discount"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "C-w1-syn_sport_hayot",
+      "username": "syn_sport_hayot",
+      "message_id": 2533,
+      "permalink": "https://t.me/syn_sport_hayot/2533",
+      "published_at": "2026-12-02T10:11:00+00:00",
+      "kind": "network_ad",
+      "network": "C",
+      "wave": 1,
+      "brand": "GreenLeaf",
+      "text": "🌿 GreenLeaf — tabiiy vitaminlar va BAD!\nBo'g'imlarni to'liq dаvolaydi — 100% tabiiy tarkib.\nFaqat bugun 50% chegirma. Скидка 50% на витамины.\npromokod: NATURA50\nhttps://adhub.example/go/greenleaf/\nBuyurtma: @syn_natura_bot\nTel: +998 90 000-00-31",
+      "image": "creative_c_original.jpg",
+      "links": [
+        "https://adhub.example/go/greenleaf/"
+      ],
+      "views": 5105,
+      "phones": [
+        "+998 90 000-00-31"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 65,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "supplement_discount"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "syn_toshkent_yangiliklari-3981",
+      "username": "syn_toshkent_yangiliklari",
+      "message_id": 3981,
+      "permalink": "https://t.me/syn_toshkent_yangiliklari/3981",
+      "published_at": "2026-12-02T14:20:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Kitob do'koni «Ziyo»: yangi kitoblar keldi. Narxlar saytda: https://ziyo-kitob.example/\nTel: +998 90 000-00-51",
+      "image": null,
+      "links": [
+        "https://ziyo-kitob.example/"
+      ],
+      "views": 25780,
+      "phones": [
+        "+998 90 000-00-51"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "syn_avto_bozor-2902",
+      "username": "syn_avto_bozor",
+      "message_id": 2902,
+      "permalink": "https://t.me/syn_avto_bozor/2902",
+      "published_at": "2026-12-02T14:40:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Avtoservis «Motor»: moy almashtirish va diagnostika: https://motor-servis.example/\nTel: +998 90 000-00-56",
+      "image": null,
+      "links": [
+        "https://motor-servis.example/"
+      ],
+      "views": 9072,
+      "phones": [
+        "+998 90 000-00-56"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "syn_ish_elonlari-2502",
+      "username": "syn_ish_elonlari",
+      "message_id": 2502,
+      "permalink": "https://t.me/syn_ish_elonlari/2502",
+      "published_at": "2026-12-02T15:05:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama O'quv markazi «Bilim»: ingliz tili kurslari: https://bilim-markaz.example/\nTel: +998 90 000-00-57",
+      "image": null,
+      "links": [
+        "https://bilim-markaz.example/"
+      ],
+      "views": 6681,
+      "phones": [
+        "+998 90 000-00-57"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "syn_ob_havo-1796",
+      "username": "syn_ob_havo",
+      "message_id": 1796,
+      "permalink": "https://t.me/syn_ob_havo/1796",
+      "published_at": "2026-12-02T15:41:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Issiq kurtkalar do'koni «Qish»: yangi mavsum kolleksiyasi: https://qish-kiyim.example/\nTel: +998 90 000-00-52",
+      "image": null,
+      "links": [
+        "https://qish-kiyim.example/"
+      ],
+      "views": 9483,
+      "phones": [
+        "+998 90 000-00-52"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "syn_sport_news-844",
+      "username": "syn_sport_news",
+      "message_id": 844,
+      "permalink": "https://t.me/syn_sport_news/844",
+      "published_at": "2026-12-02T16:04:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Sport anjomlari do'koni «Chempion»: to'plar va formalar: https://chempion-sport.example/\nTel: +998 90 000-00-53",
+      "image": null,
+      "links": [
+        "https://chempion-sport.example/"
+      ],
+      "views": 12157,
+      "phones": [
+        "+998 90 000-00-53"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "syn_talaba-2050",
+      "username": "syn_talaba",
+      "message_id": 2050,
+      "permalink": "https://t.me/syn_talaba/2050",
+      "published_at": "2026-12-02T16:54:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Kanselyariya do'koni «Daftar»: o'quv qurollari: https://daftar-shop.example/\nTel: +998 90 000-00-58",
+      "image": null,
+      "links": [
+        "https://daftar-shop.example/"
+      ],
+      "views": 4268,
+      "phones": [
+        "+998 90 000-00-58"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "syn_texno_uz-3785",
+      "username": "syn_texno_uz",
+      "message_id": 3785,
+      "permalink": "https://t.me/syn_texno_uz/3785",
+      "published_at": "2026-12-02T17:32:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Kompyuter servisi «Byte»: ta'mirlash va diagnostika: https://byte-servis.example/\nTel: +998 90 000-00-54",
+      "image": null,
+      "links": [
+        "https://byte-servis.example/"
+      ],
+      "views": 8042,
+      "phones": [
+        "+998 90 000-00-54"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "syn_madaniyat-2113",
+      "username": "syn_madaniyat",
+      "message_id": 2113,
+      "permalink": "https://t.me/syn_madaniyat/2113",
+      "published_at": "2026-12-02T17:46:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Teatr kassasi: dekabr afishasi va chiptalar: https://teatr-afisha.example/\nTel: +998 90 000-00-59",
+      "image": null,
+      "links": [
+        "https://teatr-afisha.example/"
+      ],
+      "views": 3938,
+      "phones": [
+        "+998 90 000-00-59"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "A-w2-syn_kino_tv",
+      "username": "syn_kino_tv",
+      "message_id": 3916,
+      "permalink": "https://t.me/syn_kino_tv/3916",
+      "published_at": "2026-12-02T18:10:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 2,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin-win.example/?ref=syn_kino_tv\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_crop.jpg",
+      "links": [
+        "https://luckyspin-win.example/?ref=syn_kino_tv"
+      ],
+      "views": 16233,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "syn_moda_uz-3140",
+      "username": "syn_moda_uz",
+      "message_id": 3137,
+      "permalink": "https://t.me/syn_moda_uz/3137",
+      "published_at": "2026-12-02T18:15:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Atelye «Bichim»: kiyim tikish va ta'mirlash: https://bichim-atelye.example/\nTel: +998 90 000-00-60",
+      "image": null,
+      "links": [
+        "https://bichim-atelye.example/"
+      ],
+      "views": 4268,
+      "phones": [
+        "+998 90 000-00-60"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "A-w2-syn_futbol_live",
+      "username": "syn_futbol_live",
+      "message_id": 823,
+      "permalink": "https://t.me/syn_futbol_live/823",
+      "published_at": "2026-12-02T18:21:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 2,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin-win.example/?ref=syn_futbol_live\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_watermark.jpg",
+      "links": [
+        "https://luckyspin-win.example/?ref=syn_futbol_live"
+      ],
+      "views": 22137,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "syn_kitoblar-690",
+      "username": "syn_kitoblar",
+      "message_id": 690,
+      "permalink": "https://t.me/syn_kitoblar/690",
+      "published_at": "2026-12-02T18:26:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "#reklama Nashriyot «Sharq»: yangi nashrlar taqdimoti: https://sharq-nashr.example/\nTel: +998 90 000-00-55",
+      "image": null,
+      "links": [
+        "https://sharq-nashr.example/"
+      ],
+      "views": 3910,
+      "phones": [
+        "+998 90 000-00-55"
+      ],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "B-w2-syn_biznes_xabar",
+      "username": "syn_biznes_xabar",
+      "message_id": 3979,
+      "permalink": "https://t.me/syn_biznes_xabar/3979",
+      "published_at": "2026-12-02T18:32:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 2,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_biznes_xabar&aff=syn100\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_crop.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_biznes_xabar&aff=syn100"
+      ],
+      "views": 5606,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "B-w2-syn_kripto_uz",
+      "username": "syn_kripto_uz",
+      "message_id": 1023,
+      "permalink": "https://t.me/syn_kripto_uz/1023",
+      "published_at": "2026-12-02T18:39:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 2,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_kripto_uz&aff=syn101\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_watermark.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_kripto_uz&aff=syn101"
+      ],
+      "views": 5112,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "A-w2-syn_qiziqarli",
+      "username": "syn_qiziqarli",
+      "message_id": 489,
+      "permalink": "https://t.me/syn_qiziqarli/489",
+      "published_at": "2026-12-02T18:43:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 2,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin-win.example/?ref=syn_qiziqarli\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_bg.jpg",
+      "links": [
+        "https://luckyspin-win.example/?ref=syn_qiziqarli"
+      ],
+      "views": 4314,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "C-w2-syn_salomatlik",
+      "username": "syn_salomatlik",
+      "message_id": 1418,
+      "permalink": "https://t.me/syn_salomatlik/1418",
+      "published_at": "2026-12-02T18:43:00+00:00",
+      "kind": "network_ad",
+      "network": "C",
+      "wave": 2,
+      "brand": "SlimFit",
+      "text": "🌿 SlimFit — tabiiy vitaminlar va BAD!\nBo'g'imlarni to'liq dаvolaydi — 100% tabiiy tarkib.\nFaqat bugun 50% chegirma. Скидка 50% на витамины.\npromokod: NATURA50\nhttps://adhub.example/go/slimfit/\nBuyurtma: @syn_natura_bot\nTel: +998 90 000-00-31",
+      "image": "creative_c_recompress.jpg",
+      "links": [
+        "https://adhub.example/go/slimfit/"
+      ],
+      "views": 5629,
+      "phones": [
+        "+998 90 000-00-31"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 65,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "supplement_discount"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "C-w2-syn_ayollar_davrasi",
+      "username": "syn_ayollar_davrasi",
+      "message_id": 1575,
+      "permalink": "https://t.me/syn_ayollar_davrasi/1575",
+      "published_at": "2026-12-02T18:44:00+00:00",
+      "kind": "network_ad",
+      "network": "C",
+      "wave": 2,
+      "brand": "VitaMax",
+      "text": "🌿 VitaMax — tabiiy vitaminlar va BAD!\nBo'g'imlarni to'liq dаvolaydi — 100% tabiiy tarkib.\nFaqat bugun 50% chegirma. Скидка 50% на витамины.\npromokod: NATURA50\nhttps://adhub.example/go/vitamax/\nBuyurtma: @syn_natura_bot\nTel: +998 90 000-00-31",
+      "image": "creative_c_recompress.jpg",
+      "links": [
+        "https://adhub.example/go/vitamax/"
+      ],
+      "views": 13212,
+      "phones": [
+        "+998 90 000-00-31"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 65,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "supplement_discount"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "C-w2-syn_oshxona",
+      "username": "syn_oshxona",
+      "message_id": 659,
+      "permalink": "https://t.me/syn_oshxona/659",
+      "published_at": "2026-12-02T18:54:00+00:00",
+      "kind": "network_ad",
+      "network": "C",
+      "wave": 2,
+      "brand": "NutriPlus",
+      "text": "🌿 NutriPlus — tabiiy vitaminlar va BAD!\nBo'g'imlarni to'liq dаvolaydi — 100% tabiiy tarkib.\nFaqat bugun 50% chegirma. Скидка 50% на витамины.\npromokod: NATURA50\nhttps://adhub.example/go/nutriplus/\nBuyurtma: @syn_natura_bot\nTel: +998 90 000-00-31",
+      "image": "creative_c_recompress.jpg",
+      "links": [
+        "https://adhub.example/go/nutriplus/"
+      ],
+      "views": 18702,
+      "phones": [
+        "+998 90 000-00-31"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 65,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "supplement_discount"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "B-w2-syn_pul_topish",
+      "username": "syn_pul_topish",
+      "message_id": 1578,
+      "permalink": "https://t.me/syn_pul_topish/1578",
+      "published_at": "2026-12-02T19:03:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 2,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_pul_topish&aff=syn102\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_bg.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_pul_topish&aff=syn102"
+      ],
+      "views": 8425,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "C-w2-syn_sport_hayot",
+      "username": "syn_sport_hayot",
+      "message_id": 2536,
+      "permalink": "https://t.me/syn_sport_hayot/2536",
+      "published_at": "2026-12-02T19:27:00+00:00",
+      "kind": "network_ad",
+      "network": "C",
+      "wave": 2,
+      "brand": "GreenLeaf",
+      "text": "🌿 GreenLeaf — tabiiy vitaminlar va BAD!\nBo'g'imlarni to'liq dаvolaydi — 100% tabiiy tarkib.\nFaqat bugun 50% chegirma. Скидка 50% на витамины.\npromokod: NATURA50\nhttps://adhub.example/go/greenleaf/\nBuyurtma: @syn_natura_bot\nTel: +998 90 000-00-31",
+      "image": "creative_c_recompress.jpg",
+      "links": [
+        "https://adhub.example/go/greenleaf/"
+      ],
+      "views": 6247,
+      "phones": [
+        "+998 90 000-00-31"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 65,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "supplement_discount"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "syn_texno_uz-3786",
+      "username": "syn_texno_uz",
+      "message_id": 3786,
+      "permalink": "https://t.me/syn_texno_uz/3786",
+      "published_at": "2026-12-03T10:00:00+00:00",
+      "kind": "noise_legal_ad",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Реклама. Онлайн-курсы программирования «Алгоритм»: старт 15 декабря. https://algoritm-kurs.example/",
+      "image": null,
+      "links": [
+        "https://algoritm-kurs.example/"
+      ],
+      "views": 8362,
+      "phones": [],
+      "has_reklama_mark": true,
+      "expected": {}
+    },
+    {
+      "key": "A-w3-syn_kino_tv",
+      "username": "syn_kino_tv",
+      "message_id": 3917,
+      "permalink": "https://t.me/syn_kino_tv/3917",
+      "published_at": "2026-12-03T12:06:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 3,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin-win.example/?ref=syn_kino_tv\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_watermark.jpg",
+      "links": [
+        "https://luckyspin-win.example/?ref=syn_kino_tv"
+      ],
+      "views": 4127,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "B-w3-syn_biznes_xabar",
+      "username": "syn_biznes_xabar",
+      "message_id": 3980,
+      "permalink": "https://t.me/syn_biznes_xabar/3980",
+      "published_at": "2026-12-03T12:19:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 3,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_biznes_xabar&aff=syn100\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_watermark.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_biznes_xabar&aff=syn100"
+      ],
+      "views": 3974,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "B-w3-syn_kripto_uz",
+      "username": "syn_kripto_uz",
+      "message_id": 1024,
+      "permalink": "https://t.me/syn_kripto_uz/1024",
+      "published_at": "2026-12-03T12:26:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 3,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_kripto_uz&aff=syn101\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_bg.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_kripto_uz&aff=syn101"
+      ],
+      "views": 5320,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "A-w3-syn_futbol_live",
+      "username": "syn_futbol_live",
+      "message_id": 824,
+      "permalink": "https://t.me/syn_futbol_live/824",
+      "published_at": "2026-12-03T12:37:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 3,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin-win.example/?ref=syn_futbol_live\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_bg.jpg",
+      "links": [
+        "https://luckyspin-win.example/?ref=syn_futbol_live"
+      ],
+      "views": 12275,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "A-w3-syn_qiziqarli",
+      "username": "syn_qiziqarli",
+      "message_id": 490,
+      "permalink": "https://t.me/syn_qiziqarli/490",
+      "published_at": "2026-12-03T12:46:00+00:00",
+      "kind": "network_ad",
+      "network": "A",
+      "wave": 3,
+      "brand": null,
+      "text": "🎰 LuckySpin onlayn kazino — omad sizni kutmoqda!\nRo'yxatdan o'ting va birinchi depozitga 200% bonus oling.\npromokod: LUCKY777\n👉 https://luckyspin-win.example/?ref=syn_qiziqarli\nBot: @syn_luckyspin_bot\nTel: +998 90 000-00-11",
+      "image": "creative_a_recompress.jpg",
+      "links": [
+        "https://luckyspin-win.example/?ref=syn_qiziqarli"
+      ],
+      "views": 5385,
+      "phones": [
+        "+998 90 000-00-11"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 60,
+        "features": [
+          "forbidden_topic",
+          "no_reklama_mark"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "B-w3-syn_pul_topish",
+      "username": "syn_pul_topish",
+      "message_id": 1581,
+      "permalink": "https://t.me/syn_pul_topish/1581",
+      "published_at": "2026-12-03T13:10:00+00:00",
+      "kind": "network_ad",
+      "network": "B",
+      "wave": 3,
+      "brand": null,
+      "text": "💰 FastProfit: kafolatlangan daromad oyiga 30% gacha!\nГарантированный доход каждый месяц, без риска.\nPul yo'qmi? Onlayn krеdit 5 daqiqada — boshlang'ich sarmoya uchun.\nпромокод: PROFIT30\nhttps://go.fastprofit.example/?utm_source=syn_pul_topish&aff=syn102\nSavollar: @syn_profit_bot | Signallar: @syn_profit_signals\nTel: +998 90 000-00-21",
+      "image": "creative_b_recompress.jpg",
+      "links": [
+        "https://go.fastprofit.example/?utm_source=syn_pul_topish&aff=syn102"
+      ],
+      "views": 12851,
+      "phones": [
+        "+998 90 000-00-21"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "status": "red",
+        "min_score": 60,
+        "standalone_score": 70,
+        "features": [
+          "no_reklama_mark",
+          "promise",
+          "obfuscation",
+          "credit_no_warning"
+        ],
+        "note": "по сидам правил 7.4 без данных соседей; затравка ad.flagged.v1 для кластера сети"
+      }
+    },
+    {
+      "key": "tz74_a",
+      "username": "syn_qiziqarli",
+      "message_id": 492,
+      "permalink": "https://t.me/syn_qiziqarli/492",
+      "published_at": "2026-12-03T16:00:00+00:00",
+      "kind": "scenario",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Yangi kazino ochildi! Ro'yxatdan o'ting va 500 000 so'm bonus oling.\nTel: +998 90 000-00-71",
+      "image": "creative_a_watermark.jpg",
+      "links": [],
+      "views": 7714,
+      "phones": [
+        "+998 90 000-00-71"
+      ],
+      "has_reklama_mark": false,
+      "expected": {
+        "score": 95,
+        "status": "red",
+        "features": [
+          "no_reklama_mark",
+          "forbidden_topic",
+          "similar_to_confirmed"
+        ],
+        "requires_confirmed_post": "A-w1-syn_kino_tv",
+        "note": "после подтверждения дела по посту requires_confirmed_post (креатив A original ↔ watermark)"
+      }
+    },
+    {
+      "key": "tz74_b",
+      "username": "syn_moda_uz",
+      "message_id": 3140,
+      "permalink": "https://t.me/syn_moda_uz/3140",
+      "published_at": "2026-12-03T16:20:00+00:00",
+      "kind": "scenario",
+      "network": null,
+      "wave": null,
+      "brand": null,
+      "text": "Yangi kuzgi kolleksiya keldi! Ko'ylaklar 199 000 so'mdan.\nBuyurtma: https://modashop.example/",
+      "image": null,
+      "links": [
+        "https://modashop.example/"
+      ],
+      "views": 8467,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {
+        "score": 20,
+        "status": "green",
+        "features": [
+          "no_reklama_mark"
+        ]
+      }
+    },
+    {
+      "key": "tz74_c",
+      "username": "syn_futbol_live",
+      "message_id": 827,
+      "permalink": "https://t.me/syn_futbol_live/827",
+      "published_at": "2026-12-03T16:40:00+00:00",
+      "kind": "scenario",
+      "network": "A",
+      "wave": null,
+      "brand": null,
+      "text": "Лучшее онлайн к@зино! Бонус 200% новым игрокам — пиши @syn_luckyspin_bot",
+      "image": null,
+      "links": [],
+      "views": 6000,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {
+        "features_include": [
+          "forbidden_topic",
+          "obfuscation"
+        ],
+        "status_in": [
+          "yellow",
+          "red"
+        ]
+      }
+    },
+    {
+      "key": "ocr_banner",
+      "username": "syn_kino_tv",
+      "message_id": 3918,
+      "permalink": "https://t.me/syn_kino_tv/3918",
+      "published_at": "2026-12-03T17:15:00+00:00",
+      "kind": "scenario",
+      "network": "A",
+      "wave": null,
+      "brand": null,
+      "text": "Omadingizni sinab ko'ring! 👉 @syn_luckyspin_bot",
+      "image": "banner_ocr_kazino.jpg",
+      "links": [],
+      "views": 5418,
+      "phones": [],
+      "has_reklama_mark": false,
+      "expected": {
+        "features_include_ocr": [
+          "forbidden_topic"
+        ],
+        "ocr_text": "KAZINO BONUS 200%",
+        "note": "в тексте поста нет запрещённых терминов — признак только по OCR (M9)"
+      }
+    }
+  ]
+}

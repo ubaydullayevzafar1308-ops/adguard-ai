@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка разметки — Kuzatuv</title>
+<style>:root{--pri:#0b5c7a;--ink:#1d2329;--mut:#6b7178;--line:#e2e0da}*{box-sizing:border-box}body{margin:0;background:#f6f5f2;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 190px}.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 16px}.bar i{display:block;height:100%;background:var(--pri)}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px}.in{max-width:760px;margin:0 auto}.b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{font:600 15px/1.25 inherit;font-family:inherit;padding:12px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}button:focus-visible{outline:3px solid #8fc1d4}
+.v{background:#b3261e;border-color:#b3261e;color:#fff}.o{background:#1f7a4d;border-color:#1f7a4d;color:#fff}small{display:block;font-weight:400;opacity:.85;font-size:12px;margin-top:2px}.back{border:0;background:none;color:var(--pri);padding:8px 0 0;font-weight:500}</style></head>
+<body><main><div class="top"><b>Это нарушение?</b><span id="n"></span></div><div class="bar"><i id="p"></i></div><div class="card" id="t"></div></main>
+<footer><div class="in"><div class="b" id="b"><button class="v" data-l="violation">Нарушение<small>ставки, казино, «чудо»-лекарство, обман · клавиша 1</small></button><button data-l="borderline">Не понять<small>спорно или мало текста · клавиша 2</small></button><button class="o" data-l="ok">Норма<small>новости, магазин, вакансия · клавиша 3</small></button></div><button class="back" id="back">← Исправить предыдущий</button></div></footer>
+<script src="posts.js"></script><script>
+const K='kuzatuv.labels',A=JSON.parse(localStorage.getItem(K)||'{}'),$=s=>document.querySelector(s);let i=POSTS.findIndex(p=>!(p.k in A));if(i<0)i=POSTS.length;
+function draw(){const N=POSTS.length;$('#n').textContent=Math.min(i+1,N)+' из '+N;$('#p').style.width=100*i/N+'%';$('#back').style.visibility=i?'visible':'hidden';$('#b').hidden=i>=N;
+ $('#t').textContent=i<N?POSTS[i].t:'Готово, спасибо! Напишите Claude «проверил», и он посчитает результат. Ответы сохранены в этой вкладке.';scrollTo(0,0)}
+function put(l){if(i>=POSTS.length)return;A[POSTS[i].k]=l;localStorage.setItem(K,JSON.stringify(A));i++;draw()}
+$('#b').onclick=e=>{const b=e.target.closest('button');if(b)put(b.dataset.l)};$('#back').onclick=()=>{if(i){i--;draw()}};
+addEventListener('keydown',e=>{const l={1:'violation',2:'borderline',3:'ok'}[e.key];if(l)put(l);if(e.key==='ArrowLeft'&&i){i--;draw()}});draw();
+</script></body></html>

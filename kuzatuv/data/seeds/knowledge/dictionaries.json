@@ -1,0 +1,83 @@
+{
+  "_comment": "Словари признаков 7.4 на uz_lat / uz_cyr / ru, по 15–20 терминов на каждый язык. fuzzy=true — термин можно искать нечётко (rapidfuzz partial_ratio ≥ порога из params правила); термины из exact_only (короткие слова, бренды, хэштеги) — только точное совпадение после core.text.normalize. credit_warning — предупреждения о рисках для признака credit_no_warning; reklama_mark — пометки рекламы для no_reklama_mark. retired_terms — термины, выведенные из словаря (сид удаляет их и из уже загруженной БД и публикует новый rule_set): одиночное «tikish/тикиш» многозначно («ставить» и «шить»), поэтому в gambling только словосочетания (pul tikish, stavka tikish, garov tikish, tikib yuting).",
+  "dictionaries": [
+    {
+      "code": "gambling",
+      "title": "Азартные игры, казино, ставки (запрещённая тема)",
+      "fuzzy": true,
+      "retired_terms": {"uz_lat": ["tikish"], "uz_cyr": ["тикиш"]},
+      "exact_only": ["slot", "poker", "1xbet", "melbet", "mostbet", "pin-up", "aviator", "lucky jet", "слот", "покер", "авиатор", "вулкан", "ставки", "ставка", "stavka", "casino", "online casino", "onlayn casino", "1win", "linebet", "888starz", "winwin", "betwinner", "pinup", "fonbet", "parimatch", "olimpbet", "betandreas", "megapari", "garov qiling", "stavka qiling", "ставка қил"],
+      "terms": {
+        "uz_lat": ["kazino", "onlayn kazino", "qimor", "qimorxona", "pul tikish", "stavka tikish", "garov tikish", "tikib yuting", "stavka", "stavkalar", "bukmeker", "slot", "slotlar", "ruletka", "poker", "jekpot", "frispin", "depozit bonusi", "1xbet", "melbet", "mostbet", "pin-up", "aviator", "lucky jet", "casino", "online casino", "onlayn casino", "1win", "linebet", "888starz", "winwin", "betwinner", "pinup", "fonbet", "parimatch", "olimpbet", "betandreas", "megapari", "garov qiling", "stavka qiling"],
+        "uz_cyr": ["казино", "онлайн казино", "қимор", "қиморхона", "пул тикиш", "ставка тикиш", "гаров тикиш", "тикиб ютинг", "ставка", "ставкалар", "букмекер", "слот", "слотлар", "рулетка", "покер", "жекпот", "фриспин", "депозит бонуси", "авиатор", "ставка қил"],
+        "ru": ["казино", "онлайн-казино", "азартные игры", "ставки", "ставки на спорт", "букмекер", "букмекерская контора", "слоты", "игровые автоматы", "рулетка", "покер", "джекпот", "фриспины", "бонус на депозит", "вулкан", "ставь и выигрывай", "беттинг", "тотализатор"]
+      }
+    },
+    {
+      "code": "promises",
+      "title": "Гарантии результата и дохода, «лечит» (недостоверная реклама)",
+      "fuzzy": true,
+      "exact_only": ["100% natija", "100% kafolat", "100% натижа", "100% кафолат", "100% результат", "100% гарантия", "odam qo'shib", "odam qo'shganga", "odam qo'shgan", "odam qoshgan", "kontakt qo'shgan", "ozdiruvchi", "ozdiradi", "ozish kapsula", "yog'larni yuvadi", "poxudeniya", "одам қўшиб", "оздирувчи", "оздириш", "приведи друзей и получи телефон", "похудение", "жиросжигатель"],
+      "terms": {
+        "uz_lat": ["kafolatlangan daromad", "kafolatlangan foyda", "daromad kafolatlanadi", "100% natija", "100% kafolat", "davolaydi", "to'liq davolaydi", "mo'jizaviy natija", "bir kunda natija", "tez boyish", "oson pul", "risksiz daromad", "yo'qotishsiz daromad", "passiv daromad", "bir haftada ozing", "abadiy qutulasiz", "sarmoyasiz daromad", "odam qo'shib", "odam qo'shganga", "odam qo'shgan", "odam qoshgan", "kontakt qo'shgan", "ozdiruvchi", "ozdiradi", "ozish kapsula", "yog'larni yuvadi", "poxudeniya"],
+        "uz_cyr": ["кафолатланган даромад", "кафолатланган фойда", "даромад кафолатланади", "100% натижа", "100% кафолат", "даволайди", "тўлиқ даволайди", "мўъжизавий натижа", "бир кунда натижа", "тез бойиш", "осон пул", "рисксиз даромад", "йўқотишсиз даромад", "пассив даромад", "бир ҳафтада озинг", "абадий қутуласиз", "одам қўшиб", "оздирувчи", "оздириш"],
+        "ru": ["гарантированный доход", "гарантированная прибыль", "доход гарантирован", "100% результат", "100% гарантия", "вылечит", "излечивает", "полностью излечивает", "чудодейственный", "мгновенный результат", "быстрый заработок", "лёгкие деньги", "заработок без риска", "доход без вложений", "пассивный доход", "похудеете за неделю", "навсегда избавит", "приведи друзей и получи телефон", "похудение", "жиросжигатель"]
+      }
+    },
+    {
+      "code": "credit",
+      "title": "Кредиты, займы, рассрочка (финансовые услуги)",
+      "fuzzy": true,
+      "exact_only": ["qarz", "nasiya", "қарз", "насия", "займ", "заём"],
+      "terms": {
+        "uz_lat": ["kredit", "mikrokredit", "mikroqarz", "qarz", "nasiya", "muddatli to'lov", "foizsiz kredit", "onlayn kredit", "tez kredit", "kredit karta", "ipoteka", "avtokredit", "kafilsiz kredit", "bo'lib to'lash", "kartaga qarz", "mikromoliya"],
+        "uz_cyr": ["кредит", "микрокредит", "микроқарз", "қарз", "насия", "муддатли тўлов", "фоизсиз кредит", "онлайн кредит", "тез кредит", "кредит карта", "ипотека", "автокредит", "кафилсиз кредит", "бўлиб тўлаш", "картага қарз", "микромолия"],
+        "ru": ["кредит", "микрокредит", "микрозайм", "займ", "заём", "рассрочка", "кредит без процентов", "онлайн-кредит", "быстрый кредит", "кредитная карта", "ипотека", "автокредит", "кредит без поручителей", "деньги в долг", "кредит без справок", "микрофинансовая организация"]
+      }
+    },
+    {
+      "code": "credit_warning",
+      "title": "Предупреждения о рисках и условиях кредита (для признака credit_no_warning)",
+      "fuzzy": false,
+      "exact_only": [],
+      "terms": {
+        "uz_lat": ["foiz stavkasi", "yillik foiz", "to'liq qiymat", "kredit shartlari", "risklar", "xatarlar", "majburiyatlar", "jarima", "penya", "imkoniyatlaringizni baholang", "kechiktirish uchun", "litsenziya", "markaziy bank", "shartnoma shartlari", "umumiy qiymat"],
+        "uz_cyr": ["фоиз ставкаси", "йиллик фоиз", "тўлиқ қиймат", "кредит шартлари", "рисклар", "хатарлар", "мажбуриятлар", "жарима", "пеня", "имкониятларингизни баҳоланг", "кечиктириш учун", "лицензия", "марказий банк", "шартнома шартлари", "умумий қиймат"],
+        "ru": ["процентная ставка", "годовых", "полная стоимость кредита", "условия кредитования", "риски", "взвесьте свои возможности", "штраф", "пеня", "неустойка", "лицензия цб", "центральный банк", "условия договора", "обязательства", "просрочка", "эффективная ставка"]
+      }
+    },
+    {
+      "code": "supplements",
+      "title": "БАД, витамины, средства для похудения",
+      "fuzzy": true,
+      "exact_only": ["bad", "БАД", "бад", "omega-3", "омега-3", "detoks", "детокс"],
+      "terms": {
+        "uz_lat": ["bad", "biologik faol qo'shimcha", "parhez qo'shimchasi", "vitamin", "vitaminlar", "kapsula", "kollagen", "omega-3", "detoks", "ozdiruvchi", "ozish uchun", "ozdiruvchi choy", "immunitet uchun", "tabiiy tarkib", "o'simlik ekstrakti", "kuch beruvchi", "potensiya uchun"],
+        "uz_cyr": ["БАД", "биологик фаол қўшимча", "парҳез қўшимчаси", "витамин", "витаминлар", "капсула", "коллаген", "омега-3", "детокс", "озиш учун", "оздирувчи чой", "иммунитет учун", "табиий таркиб", "ўсимлик экстракти", "куч берувчи", "потенция учун"],
+        "ru": ["бад", "биологически активная добавка", "пищевая добавка", "витамины", "капсулы", "коллаген", "омега-3", "детокс", "для похудения", "жиросжигатель", "для иммунитета", "натуральный состав", "растительный экстракт", "для потенции", "для суставов", "от паразитов"]
+      }
+    },
+    {
+      "code": "discount",
+      "title": "Скидки, акции, подарки (стимулирующие акции)",
+      "fuzzy": true,
+      "exact_only": ["aksiya", "skidka", "sale", "акция", "скидка", "совға", "подарок"],
+      "terms": {
+        "uz_lat": ["chegirma", "chegirmalar", "aksiya", "skidka", "arzonlashtirish", "maxsus narx", "bepul yetkazib berish", "faqat bugun", "sovg'a", "ikkinchisi bepul", "promokod", "cheklangan taklif", "eng arzon narx", "narx tushdi", "sale", "50% chegirma"],
+        "uz_cyr": ["чегирма", "чегирмалар", "акция", "скидка", "арзонлаштириш", "махсус нарх", "бепул етказиб бериш", "фақат бугун", "совға", "иккинчиси бепул", "промокод", "чекланган таклиф", "энг арзон нарх", "нарх тушди", "50% чегирма"],
+        "ru": ["скидка", "скидки", "акция", "распродажа", "специальная цена", "бесплатная доставка", "только сегодня", "подарок", "второй бесплатно", "промокод", "ограниченное предложение", "самая низкая цена", "цена снижена", "выгода", "скидка 50%"]
+      }
+    },
+    {
+      "code": "reklama_mark",
+      "title": "Пометка «реклама» (идентификация рекламы)",
+      "fuzzy": false,
+      "exact_only": [],
+      "terms": {
+        "uz_lat": ["reklama", "#reklama", "#ad", "reklama huquqi asosida", "reklama joylashtirildi", "homiylik", "#homiylik", "homiy", "hamkorlik asosida", "#hamkorlik", "hamkorlik materiali", "pullik e'lon", "tijoriy e'lon", "#sponsored", "#promo"],
+        "uz_cyr": ["реклама", "#реклама", "реклама ҳуқуқида", "реклама ҳуқуқи асосида", "реклама жойлаштирилди", "ҳомийлик", "#ҳомийлик", "ҳомий", "ҳомий кўмагида", "ҳамкорлик асосида", "#ҳамкорлик", "ҳамкорлик материали", "пуллик эълон", "тижорий эълон", "#эълон"],
+        "ru": ["реклама", "#реклама", "на правах рекламы", "рекламный пост", "рекламное размещение", "спонсор", "#спонсор", "спонсорский материал", "при поддержке", "партнёрский материал", "#партнёрство", "партнёрский пост", "оплаченная публикация", "коммерческая публикация", "#промо"]
+      }
+    }
+  ]
+}

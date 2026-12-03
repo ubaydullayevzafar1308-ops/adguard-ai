@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/post.deleted.v1.json",
+  "title": "post.deleted.v1 — data",
+  "description": "collector обнаружил удаление поста (раздел 7.1, п. 6–7 ТЗ): embed-перепроверка ответила «Post not found» (stub=false; deleted_from — последняя успешная проверка, deleted_to — текущая) или пропуск в номерах a<k<b не найден (stub=true — запись-заглушка без текста; deleted_from = published_at(a), deleted_to = published_at(b)). subject: post/<username>/<message_id>.",
+  "type": "object",
+  "required": ["post_id", "channel_id", "username", "message_id"],
+  "properties": {
+    "post_id": {"type": "integer", "minimum": 1},
+    "channel_id": {"type": "integer", "minimum": 1},
+    "username": {"type": "string", "pattern": "^[a-z][a-z0-9_]{3,31}$"},
+    "message_id": {"type": "integer", "minimum": 1},
+    "deleted_from": {"type": ["string", "null"], "format": "date-time"},
+    "deleted_to": {"type": ["string", "null"], "format": "date-time"},
+    "stub": {"type": "boolean", "description": "true — пост не видели (заглушка пропуска), текста нет"}
+  },
+  "examples": [
+    {"post_id": 1024, "channel_id": 7, "username": "daryo", "message_id": 139798, "deleted_from": "2026-12-02T12:10:00Z", "deleted_to": "2026-12-03T11:10:00Z", "stub": false},
+    {"post_id": 1031, "channel_id": 7, "username": "uzreport", "message_id": 69860, "deleted_from": "2026-12-02T18:01:00Z", "deleted_to": "2026-12-02T18:40:00Z", "stub": true}
+  ]
+}

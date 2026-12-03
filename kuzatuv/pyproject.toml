@@ -1,0 +1,116 @@
+[project]
+name = "kuzatuv"
+version = "0.1.0"
+description = "Kuzatuv — поиск недобросовестной рекламы в публичных Telegram-каналах (MVP, хакатон FairTech AI-17)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# Зависимости строго из раздела 3 ТЗ.
+dependencies = [
+    "fastapi>=0.115",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29",
+    "alembic>=1.13",
+    "pgvector>=0.3",
+    "httpx>=0.27",
+    "selectolax>=0.3.21",
+    "apscheduler>=3.10,<4",
+    "pillow>=10.4",
+    "rapidfuzz>=3.9",
+    "datasketch>=1.6",
+    "networkx>=3.3",
+    "scikit-learn>=1.5",
+    "openpyxl>=3.1",
+    "reportlab>=4.2",
+    "python-multipart>=0.0.9",
+    # нет в разделе 3 ТЗ: читает текст загруженных PDF законов (чистый Python)
+    "pypdf>=5",
+]
+
+[project.optional-dependencies]
+# CPU-инференс (раздел 3, 7.8). Ставит агент inference / образ с WITH_ML=1.
+ml = [
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "open_clip_torch>=2.26",
+    "onnxruntime>=1.18",
+    "pdqhash>=0.2.5",
+]
+# Запасной OCR (раздел 3: «Xattot (ONNX, CPU); запасной — PaddleOCR»), ставится в образ вместе с ml (WITH_ML=1).
+# paddlepaddle < 3.3: у 3.3+ на PyPI нет колёс manylinux aarch64 (Docker на Apple Silicon), у 3.2.x есть
+# linux x86_64/aarch64 и macOS arm64.
+ocr = [
+    "paddlepaddle>=3.2,<3.3",
+    "paddleocr>=3.2,<3.8",
+]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.24",
+    "respx>=0.21",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "pip-audit>=2.7",
+]
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kuzatuv"]
+
+# torch/torchvision для Linux (Docker) — CPU-колёса без CUDA.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+addopts = "-ra -m 'not network' --import-mode=importlib"
+markers = [
+    "ml: тяжёлые ML-тесты (torch/open_clip/pdqhash/OCR); пропускаются, если extra ml не установлен",
+    "network: тесты с реальными сетевыми вызовами (по умолчанию не запускаются)",
+    "integration: сквозные интеграционные тесты (БД + все модули)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:datasketch.*",
+]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["frontend", "sandbox/node_modules", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ASYNC"]
+ignore = [
+    "B008",  # FastAPI Depends()/Query() в значениях по умолчанию
+    "ASYNC109",  # timeout-параметры в async-функциях допустимы
+]
+
+[tool.ruff.lint.per-file-ignores]
+"migrations/**" = ["E501", "F401"]  # пустые/сгенерированные ревизии импортируют sa/op
+"tests/**" = ["B011"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kuzatuv"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+check_untyped_defs = true

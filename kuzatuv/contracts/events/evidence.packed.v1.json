@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/evidence.packed.v1.json",
+  "title": "evidence.packed.v1 — data",
+  "description": "Сформирован пакет доказательств по делу (GET /v1/cases/{id}/evidence.zip; раздел 7.6 п. 3 ТЗ). source: kuzatuv/cases; subject: case/<case_id>. Файлы пакета (kind, sha256) — в cases.evidence.",
+  "type": "object",
+  "required": ["case_id", "sha256"],
+  "properties": {
+    "case_id": {"type": "integer", "minimum": 1, "description": "cases.cases.id"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "hex SHA-256 ZIP-пакета"}
+  },
+  "examples": [
+    {"case_id": 42, "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"}
+  ]
+}

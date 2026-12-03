@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selftest: forma</title>
+<style>body{font-family:Arial,sans-serif;margin:0;background:#f4f4f8;color:#222}.hero{padding:48px 24px;text-align:center}.btn{display:inline-block;padding:14px 28px;border-radius:8px;background:#e5304a;color:#fff;text-decoration:none;font-weight:bold}.note{font-size:12px;color:#777}form{margin:24px auto;max-width:320px}input{width:100%;padding:8px;margin:4px 0}</style>
+
+</head>
+<body>
+<form id="f" action="/autosubmit/thanks/" method="get"><input name="phone" value="x"><button type="submit">Yuborish</button></form>
+<p id="state">initial</p>
+<script>
+  var f = document.getElementById('f');
+  try { f.submit(); } catch (e) {}
+  try { f.requestSubmit(); } catch (e) {}
+  try { f.querySelector('button').click(); } catch (e) {}
+  fetch('/collect', {method: 'POST', body: 'lead=1'}).catch(function () {});
+  document.getElementById('state').textContent = 'blocked:' + (window.__kuzatuvBlockedForms || 0);
+</script>
+</body>
+</html>

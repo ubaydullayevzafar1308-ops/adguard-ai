@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/rules.published.v1.json",
+  "title": "rules.published.v1 — data",
+  "description": "knowledge опубликовал новую версию набора правил (POST /v1/rule-sets/publish, раздел 7.3 ТЗ). subject: rule_set/<version>. Слушатель (classificator) берёт набор через knowledge.service.get_active_rule_set / get_rule_set(version).",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1, "description": "knowledge.rule_sets.version — новая действующая версия"},
+    "published_at": {"type": "string", "format": "date-time"},
+    "thresholds": {
+      "type": "object",
+      "required": ["yellow", "red"],
+      "properties": {
+        "yellow": {"type": "integer", "minimum": 0, "maximum": 100},
+        "red": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "rules_count": {"type": "integer", "minimum": 0},
+    "dictionaries_count": {"type": "integer", "minimum": 0}
+  },
+  "examples": [
+    {"version": 2, "published_at": "2026-12-03T05:31:00Z", "thresholds": {"yellow": 30, "red": 60}, "rules_count": 9, "dictionaries_count": 7}
+  ]
+}

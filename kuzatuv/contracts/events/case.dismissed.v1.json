@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/case.dismissed.v1.json",
+  "title": "case.dismissed.v1 — data",
+  "description": "Инспектор отклонил дело (нарушения нет) (POST /v1/cases/{id}/decision, роль inspector; раздел 7.6 ТЗ). source: kuzatuv/cases; subject: case/<case_id>. Метка поста уже записана в classificator.labels. Детали дела — cases.service.get_case(case_id).",
+  "type": "object",
+  "required": ["case_id", "post_id", "signal_id"],
+  "properties": {
+    "case_id": {"type": "integer", "minimum": 1, "description": "cases.cases.id"},
+    "post_id": {"type": "integer", "minimum": 1, "description": "collector.posts.id"},
+    "signal_id": {"type": "integer", "minimum": 0, "description": "classificator.signals.id, по которому принято решение (0 — сигнала нет)"},
+    "decision": {"type": "string", "enum": ["dismissed"]},
+    "decided_by": {"type": "string"},
+    "decided_at": {"type": "string", "format": "date-time"}
+  },
+  "examples": [
+    {"case_id": 42, "post_id": 1024, "signal_id": 88, "decision": "dismissed", "decided_by": "inspector", "decided_at": "2026-12-03T08:00:00+00:00"}
+  ]
+}

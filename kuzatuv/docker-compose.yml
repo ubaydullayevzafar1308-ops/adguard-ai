@@ -1,0 +1,155 @@
+# Kuzatuv MVP — раздел 5 ТЗ.
+# Порт postgres на хосте: POSTGRES_HOST_PORT (по умолчанию 5432; если 5432 занят локальным Postgres —
+# задайте POSTGRES_HOST_PORT=5433 в .env). Внутри сети контейнеров всегда postgres:5432.
+name: kuzatuv
+
+# Образ приложения собирается один раз (сервис migrate), остальные сервисы используют его же.
+x-build: &build
+  context: .
+  args:
+    WITH_ML: ${WITH_ML:-0}
+
+x-app: &app
+  image: kuzatuv-app:latest
+  pull_policy: never
+  restart: unless-stopped
+  # Всё из .env (в т.ч. необязательные LOG_LEVEL, DB_*, OUTBOX_*, KUZATUV_*, CORS_ORIGINS) попадает в контейнеры.
+  # Явные значения ниже имеют приоритет над env_file; .env может отсутствовать.
+  env_file:
+    - path: .env
+      required: false
+  environment: &app-env
+    DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://kuzatuv:kuzatuv@postgres:5432/kuzatuv}
+    BLOB_DIR: ${BLOB_DIR:-/data/blobs}
+    API_TOKEN_INSPECTOR: ${API_TOKEN_INSPECTOR:-change-me-inspector}
+    API_TOKEN_ADMIN: ${API_TOKEN_ADMIN:-change-me-admin}
+    PHONE_HMAC_SECRET: ${PHONE_HMAC_SECRET:-change-me-long-random}
+    POLL_HOT_MINUTES: ${POLL_HOT_MINUTES:-15}
+    POLL_COLD_MINUTES: ${POLL_COLD_MINUTES:-60}
+    TME_MAX_RPM: ${TME_MAX_RPM:-20}
+    SANDBOX_URL: ${SANDBOX_URL:-http://sandbox:8100}
+    SCORE_YELLOW: ${SCORE_YELLOW:-30}
+    SCORE_RED: ${SCORE_RED:-60}
+    # Необязательные (умолчания — в kuzatuv/core/config.py): берутся из окружения shell, если заданы;
+    # без значения переменная в контейнер не передаётся (значение из .env приходит через env_file).
+    LOG_LEVEL:
+    DB_ECHO:
+    DB_POOL_SIZE:
+    OUTBOX_BATCH_SIZE:
+    OUTBOX_MAX_ATTEMPTS:
+    OUTBOX_POLL_INTERVAL:
+    KUZATUV_MODULES:
+    KUZATUV_DISCOVERY_STRICT:
+    CORS_ORIGINS:
+  volumes:
+    - blobs:/data/blobs
+  networks: [backend]
+  depends_on:
+    postgres:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kuzatuv
+      POSTGRES_PASSWORD: kuzatuv
+      POSTGRES_DB: kuzatuv
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kuzatuv -d kuzatuv"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+
+  # Одноразовый сервис: alembic upgrade heads перед стартом api и воркеров.
+  migrate:
+    <<: *app
+    build: *build
+    pull_policy: build
+    restart: "no"
+    command: ["alembic", "upgrade", "heads"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    command: ["uvicorn", "kuzatuv.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+    ports:
+      - "${API_HOST_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  worker-collector:
+    <<: *app
+    command: ["python", "-m", "kuzatuv.workers.collector"]
+
+  worker-pipeline:
+    <<: *app
+    command: ["python", "-m", "kuzatuv.workers.pipeline"]
+    environment:
+      <<: *app-env
+      # пачка = одна транзакция: при разборе постов с OCR большие пачки держат решения инспектора десятки минут
+      OUTBOX_BATCH_SIZE: ${OUTBOX_BATCH_SIZE:-5}
+      # 2 потока распознают картинку так же быстро, как 8
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-2}
+    # pipeline — единственный, кто видит и БД, и песочницу
+    networks: [backend, sandbox]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      sandbox:
+        condition: service_started
+
+  # Браузер-песочница (Playwright). Отдельная сеть без доступа к postgres; порт 8100 только внутренний.
+  sandbox:
+    build: ./sandbox
+    image: kuzatuv-sandbox:latest
+    restart: unless-stopped
+    init: true  # Chromium порождает дочерние процессы — tini собирает зомби
+    environment:
+      SANDBOX_HARD_TIMEOUT: "30"
+    expose:
+      - "8100"
+    networks: [sandbox]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: minio/minio
+    profiles: [minio]
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-kuzatuv}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-change-me-minio}
+    ports:
+      - "9000:9000"
+    volumes:
+      - minio:/data
+    networks: [backend]
+
+networks:
+  backend: {}
+  sandbox: {}
+
+volumes:
+  pgdata: {}
+  blobs: {}
+  minio: {}

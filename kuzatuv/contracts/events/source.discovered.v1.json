@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuzatuv.local/contracts/events/source.discovered.v1.json",
+  "title": "source.discovered.v1 — data",
+  "description": "Найден канал Telegram, которого нет в collector.channels (раздел 8 ТЗ; публикуют smart_search — 7.2, п. 4, и graph — 7.5, п. 3). smart_search: канал упомянут (ссылка t.me/<канал> или @канал) в посте, попавшем в группу креативов, reason='creative'. graph: каналы из упоминаний при расширении, reason='graph'/'mention'/'link'/'forward'. collector добавляет канал с source='discovered', priority='hot'. subject: channel/<username>.",
+  "type": "object",
+  "required": ["username", "reason", "post_id"],
+  "properties": {
+    "username": {"type": "string", "pattern": "^[a-z][a-z0-9_]{4,31}$", "description": "username канала в нижнем регистре, без @"},
+    "reason": {"type": "string", "enum": ["mention", "link", "forward", "creative", "graph"], "description": "как найден канал"},
+    "post_id": {"type": ["integer", "null"], "minimum": 1, "description": "collector.posts.id — пост, где найден источник (null, если не из поста)"},
+    "via": {"type": "string", "enum": ["link", "mention", "forward"], "description": "smart_search: где в посте найдено упоминание"},
+    "group_id": {"type": "integer", "minimum": 1, "description": "smart_search: группа креативов, в которую попал пост"}
+  },
+  "examples": [
+    {"username": "syn_profit_signals", "reason": "creative", "post_id": 1031, "via": "mention", "group_id": 8},
+    {"username": "new_channel", "reason": "graph", "post_id": null}
+  ]
+}
