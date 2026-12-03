@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Kuzatuv — интерфейс инспектора (MVP, раздел 7.9 ТЗ). Один файл, без сборки.
+  Mentalista — интерфейс инспектора (MVP, раздел 7.9 ТЗ). Один файл, без сборки.
   Данные — только из API (Authorization: Bearer <токен>). Токен хранится в памяти вкладки, не в localStorage.
   Картинки (/v1/blobs/{sha256}) загружаются через fetch с заголовком → blob → URL.createObjectURL (с кэшем).
 -->
@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpolygon%20points='12.00%2C0.00%2015.51%2C3.51%2020.49%2C3.51%2020.49%2C8.49%2024.00%2C12.00%2020.49%2C15.51%2020.49%2C20.49%2015.51%2C20.49%2012.00%2C24.00%208.49%2C20.49%203.51%2C20.49%203.51%2C15.51%200.00%2C12.00%203.51%2C8.49%203.51%2C3.51%208.49%2C3.51'%20fill='%231f44b8'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='5'%20fill='%23fff'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='2.3'%20fill='%2312a397'/%3E%3C/svg%3E">
-<title>Kuzatuv — мониторинг недобросовестной рекламы</title>
+<title>Mentalista — мониторинг недобросовестной рекламы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -223,7 +223,7 @@ input[type=range]{accent-color:var(--pri)}
 .modal .panel{width:580px;max-width:94vw;box-shadow:0 20px 50px rgba(0,0,0,.18);max-height:92vh;overflow:auto}
 .chk{width:15px;height:15px;accent-color:var(--pri);vertical-align:-3px}
 
-/* Kuzatuv: дополнения в той же системе */
+/* Mentalista: дополнения в той же системе */
 .banner{display:flex;align-items:center;gap:12px;margin:16px 28px 0;padding:10px 14px;border:1px solid #ecdcbc;background:var(--y-bg);color:#6e4708;border-radius:8px;font-size:13px;max-width:1424px}
 .banner.bad{border-color:#ecc9c7;background:var(--r-bg);color:#7d2421}
 .banner[hidden]{display:none}
@@ -320,7 +320,7 @@ mark.hl:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc
 </head>
 <body>
 <header class="hd">
-  <a class="logo" href="#/queue"><span class="emblem" id="emblem"></span>Kuzatuv</a>
+  <a class="logo" href="#/queue"><span class="emblem" id="emblem"></span>Mentalista</a>
   <nav class="nav" id="nav" aria-label="Разделы"></nav>
   <div class="sp"></div>
   <form class="search" id="gform" role="search"><span id="sico"></span><input id="gsearch" placeholder="Поиск" aria-label="Поиск по тексту рекламы" autocomplete="off"></form>
@@ -329,7 +329,7 @@ mark.hl:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc
 <main class="main"><div class="banner" id="banner" hidden></div><div class="page" id="view"></div></main>
 <div class="login" id="login" hidden>
   <form class="login-card" id="login-form" autocomplete="off">
-    <div class="login-brand"><div class="emblem" id="login-emblem"></div><div><b style="font-size:22px">Kuzatuv</b></div></div>
+    <div class="login-brand"><div class="emblem" id="login-emblem"></div><div><b style="font-size:22px">Mentalista</b></div></div>
     <h2>Вход инспектора</h2>
     <p>Введите выданный вам токен доступа.</p>
     <input class="f" id="login-token" type="password" placeholder="Токен доступа" spellcheck="false" autocomplete="off">
@@ -593,7 +593,7 @@ function renderNav(){
   $('#nav').innerHTML = NAV.map(([k, t]) => `<a class="${on === k ? 'on' : ''}" ${on === k ? 'aria-current="page"' : ''} href="#/${k}">${t}</a>`).join('');
   const m = $('#more'); m.className = 'menu' + (MORE.some(x => x[0] === on) ? ' on' : '');
   m.innerHTML = `<summary>Ещё</summary><div>${MORE.map(([k, t]) => `<a class="${on === k ? 'on' : ''}" href="#/${k}">${t}</a>`).join('')}<button type="button" onclick="${S.token ? 'logout()' : 'showLogin()'}">${S.token ? 'Выйти' : 'Войти'}</button></div>`;
-  document.title = (TITLES[route] || '') + ' — Kuzatuv';
+  document.title = (TITLES[route] || '') + ' — Mentalista';
 }
 document.addEventListener('click', e => document.querySelectorAll('details.menu[open]').forEach(d => { if(!d.contains(e.target) || e.target.closest('.menu>div')) d.open = false; }));
 const VIEWS = {};
@@ -800,7 +800,7 @@ function renderCase(v = $('#view')){
     <div class="acts">${canDecide ? `<button class="btn" onclick="decideModal('dismissed')">Отклонить</button><button class="btn btn-ok" id="btn-confirm" onclick="decideModal('confirmed')">Подтвердить нарушение</button>` : ''}
       <details class="menu"><summary class="btn" aria-label="Другие действия">Ещё</summary><div>
         ${tme ? `<a href="${esc(tme)}" target="_blank" rel="noopener noreferrer">${/^https:\/\/([a-z0-9-]+\.)*olx\.uz\//i.test(tme) ? 'Открыть на OLX' : 'Открыть в Telegram'}</a>` : ''}
-        ${cs.id != null ? `<button type="button" onclick="download('/v1/cases/${esc(cs.id)}/evidence.zip','kuzatuv_case_${esc(cs.id)}_evidence.zip')">Скачать доказательства</button>` : ''}
+        ${cs.id != null ? `<button type="button" onclick="download('/v1/cases/${esc(cs.id)}/evidence.zip','mentalista_case_${esc(cs.id)}_evidence.zip')">Скачать доказательства</button>` : ''}
         ${canDecide && cs.status === 'new' ? '<button type="button" onclick="takeCase()">Взять в работу</button>' : ''}</div></details></div></div>
   ${C.fallback && !(sig && sig.status === 'green') ? `<div class="note warn" style="margin-bottom:14px">По этому объявлению ещё нет дела, поэтому решение принять нельзя.</div>` : ''}
   ${cs.status === 'confirmed' && !C.fallback ? `<div class="panel" style="margin-bottom:20px"><div class="panel-h"><h2>Что дальше</h2></div><div class="panel-b flow" id="next">${loadingHTML()}</div></div>` : ''}
@@ -832,12 +832,12 @@ function nextHTML(C){
   const last = C.decisions[C.decisions.length - 1] || {};
   return stp(1, true, 'Нарушение подтверждено', esc(last.reason || '') + (last.decided_at ? ' · ' + fmtDT(last.decided_at) : ''))
     + stp(2, NX.ev.length > 0, 'Пакет доказательств', NX.ev.length ? 'Сформирован: акт, исходный пост, картинки и контрольные суммы.' : 'Акт с цитатами закона, исходный пост, картинки и контрольные суммы.',
-      `<button class="btn btn-sm" onclick="download('/v1/cases/${esc(C.case.id)}/evidence.zip','kuzatuv_case_${esc(C.case.id)}_evidence.zip').then(loadNext)">${ico('download',14)}Скачать</button>`)
+      `<button class="btn btn-sm" onclick="download('/v1/cases/${esc(C.case.id)}/evidence.zip','mentalista_case_${esc(C.case.id)}_evidence.zip').then(loadNext)">${ico('download',14)}Скачать</button>`)
     + stp(3, NX.reqs.length > 0 && sent === NX.reqs.length, 'Официальные запросы', NX.reqs.length ? `Отправлено ${sent} из ${NX.reqs.length}. Письма готовит система, отправляет сотрудник.` : 'Черновиков нет: система не нашла сайт или бота, куда ведёт реклама.', '',
       NX.reqs.map(r => `<div class="rq"><span class="tag">${esc(ADDR[r.addressee] || r.addressee)}</span><span class="mono">${esc(r.target)}</span><div class="sp"></div>${r.status === 'draft' ? '<span class="st y"><i></i>черновик</span>' : '<span class="st g"><i></i>отправлен</span>'}
         <button class="btn btn-sm" onclick="showLetter(${+r.id})">Письмо</button>${r.status === 'draft' ? `<button class="btn btn-sm" onclick="markSent(${+r.id})">Отметить отправленным</button>` : ''}</div>`).join(''))
     + stp(4, false, 'Блокировка сайтов', bad.length ? 'В списке на блокировку: ' + bad.map(d => esc(d.domain)).join(', ') : 'Сайт из этого поста пока не в списке на блокировку.',
-      `<button class="btn btn-sm" onclick="download('/v1/blocklist/export?format=xlsx','kuzatuv_blocklist.xlsx')">${ico('download',14)}Список XLSX</button>`)
+      `<button class="btn btn-sm" onclick="download('/v1/blocklist/export?format=xlsx','mentalista_blocklist.xlsx')">${ico('download',14)}Список XLSX</button>`)
     + stp(5, false, 'Та же реклама в других каналах', C.similar.length ? `Найдено ${C.similar.length} ${plural(C.similar.length, 'похожий пост', 'похожих поста', 'похожих постов')}.` : 'Похожих постов пока не найдено.',
       C.similar.length ? `<button class="btn btn-sm" onclick="CV.tab='similar';renderCase()">${ico('layers',14)}Проверить</button>` : '');
 }
@@ -1245,7 +1245,7 @@ async function uploadLaw(f){
 }
 VIEWS.settings = async function(v){
   v.innerHTML = `
-  <div class="ph"><div><h1>Состояние системы</h1><p>Какие части Kuzatuv сейчас работают</p></div></div>
+  <div class="ph"><div><h1>Состояние системы</h1><p>Какие части Mentalista сейчас работают</p></div></div>
   <div class="panel"><div class="panel-h"><h2>Модули</h2><div class="sp"></div><button class="btn btn-sm" onclick="runChecks()">${ico('refresh',14)}Проверить</button></div>
     <div id="checks">${loadingHTML('Проверяем эндпоинты…')}</div></div>`;
   runChecks();

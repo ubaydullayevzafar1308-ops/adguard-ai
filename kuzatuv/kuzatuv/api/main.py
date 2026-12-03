@@ -56,7 +56,7 @@ def include_module_routers(app: FastAPI, *, strict: bool | None = None) -> list[
 def create_app(*, strict: bool | None = None) -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="Kuzatuv API",
+        title="Mentalista API",
         description=(
             "MVP поиска недобросовестной рекламы в публичных Telegram-каналах. "
             "Все эндпоинты, кроме /health и /docs, требуют заголовок `Authorization: Bearer <токен>`. "

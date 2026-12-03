@@ -137,7 +137,7 @@ def render_pdf(act: dict[str, Any]) -> bytes:
         _p("Акт фиксации признаков нарушения законодательства о рекламе", h1),
         _p(f"Дело № {case.get('id')} · сформирован {act.get('packed_at')} · {act.get('packed_by')}", base),
         _p(
-            "Документ сформирован автоматически системой Kuzatuv. Балл — сигнал для проверки, а не вывод о "
+            "Документ сформирован автоматически системой Mentalista. Балл — сигнал для проверки, а не вывод о "
             "нарушении; решение принимает инспектор.",
             small,
         ),
@@ -221,8 +221,8 @@ def render_pdf(act: dict[str, Any]) -> bytes:
         rightMargin=20 * mm,
         topMargin=16 * mm,
         bottomMargin=16 * mm,
-        title=f"Kuzatuv — акт по делу {case.get('id')}",
-        author="Kuzatuv",
+        title=f"Mentalista — акт по делу {case.get('id')}",
+        author="Mentalista",
     )
     doc.build(story)
     return buf.getvalue()
