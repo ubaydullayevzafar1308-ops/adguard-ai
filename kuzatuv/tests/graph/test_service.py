@@ -605,3 +605,33 @@ async def test_published_events_match_contracts(db_session, neighbors) -> None: 
     assert [e.data["username"] for e in discovered] == ["unknown_chan"]
     if (CONTRACTS / f"{SOURCE_DISCOVERED}.json").exists():
         _check_contract(SOURCE_DISCOVERED, discovered[0].data)
+
+
+async def test_only_illegal_ads_start_network_and_letters(db_session, neighbors, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    """Реклама рассрочки в новостном канале не строит сеть и не просит заблокировать его сайт."""
+    from kuzatuv.graph.models import Edge, Node
+
+    codes = {1: "zero_installment", 2: "forbidden_topic"}
+
+    def signal(post_id: int) -> SimpleNamespace:
+        return SimpleNamespace(status="red", features=[{"code": codes[post_id]}])
+
+    async def latest(session, post_id):  # type: ignore[no-untyped-def]
+        return signal(post_id)
+
+    async def many(session, ids):  # type: ignore[no-untyped-def]
+        return {i: signal(i) for i in ids}
+
+    monkeypatch.setattr(neighbors.classificator, "get_latest_signal", latest, raising=False)
+    monkeypatch.setattr(neighbors.classificator, "get_latest_signals", many, raising=False)
+    assert not await service.starts_network(db_session, 1)
+    assert await service.starts_network(db_session, 2)
+
+    channel = Node(type="channel", value="c")
+    news, casino = Node(type="domain", value="news.example"), Node(type="domain", value="casino.example")
+    db_session.add_all([channel, news, casino])
+    await db_session.flush()
+    for node, post_id in ((news, 1), (casino, 2)):
+        db_session.add(Edge(src_node=channel.id, dst_node=node.id, evidence="domain", weight=0.7, post_id=post_id))
+    await db_session.flush()
+    assert await service._blockable(db_session, [news.id, casino.id]) == {casino.id}

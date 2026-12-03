@@ -135,6 +135,43 @@ async def _channel_known(session: AsyncSession, username: str) -> bool:
     return await collector.get_channel_by_username(session, username) is not None
 
 
+#: нарушения оформления у обычных компаний: сами по себе они не строят сеть и не ведут к письмам о блокировке сайта
+FORMAL_SIGNALS = frozenset({"zero_installment", "credit_no_warning", "no_reklama_mark", "foreign_price", "obfuscation"})
+
+
+def _signal_codes(signal: Any) -> set[str] | None:
+    """Коды признаков сигнала; ``None`` — неизвестны."""
+    features = signal.get("features") if isinstance(signal, Mapping) else getattr(signal, "features", None)
+    if features is None:
+        return None
+    return {str(f.get("code") if isinstance(f, Mapping) else getattr(f, "code", "")) for f in features}
+
+
+async def starts_network(session: AsyncSession, post_id: int) -> bool:
+    """Строить ли сеть от красного поста. Без данных классификатора — да, как в 7.5 ТЗ."""
+    getter = getattr(_neighbor("classificator"), "get_latest_signal", None)
+    signal = await getter(session, post_id) if getter is not None else None
+    codes = _signal_codes(signal) if signal is not None else None
+    return codes is None or bool(codes - FORMAL_SIGNALS)
+
+
+async def _blockable(session: AsyncSession, node_ids: Sequence[int]) -> set[int]:
+    """Сайты и боты из постов, где есть что-то кроме нарушений оформления."""
+    getter = getattr(_neighbor("classificator"), "get_latest_signals", None)
+    if getter is None or not node_ids:
+        return set(node_ids)
+    rows = (
+        await session.execute(
+            select(Edge.dst_node, Edge.post_id).where(Edge.dst_node.in_(node_ids), Edge.post_id.is_not(None)).distinct()
+        )
+    ).all()
+    signals = await getter(session, sorted({int(p) for _, p in rows}))
+    if not signals:  # посты ещё не оценены
+        return set(node_ids)
+    serious = {pid for pid, sig in signals.items() if (_signal_codes(sig) or set()) - FORMAL_SIGNALS}
+    return {int(n) for n, p in rows if int(p) in serious}
+
+
 async def _post_is_red(session: AsyncSession, post_id: int) -> bool:
     classificator = _neighbor("classificator")
     getter = getattr(classificator, "get_latest_signal", None) if classificator else None
@@ -668,10 +705,11 @@ async def _draft_requests(
     """Черновики официальных запросов (7.5 п. 10) для destination без установленного владельца."""
     destinations = sorted(n for n, roles in analysis.roles.items() if "destination" in roles)
     owned = await _owned_destinations(session, destinations)
+    blockable = await _blockable(session, destinations)
     channels = ", ".join(f"@{nodes[n].value}" for n in analysis.publishers)
     evidence_lines = _evidence_lines(analysis, nodes)
     for node_id in destinations:
-        if node_id in owned:
+        if node_id in owned or node_id not in blockable:
             continue
         info = nodes[node_id]
         if info.type == "bot":

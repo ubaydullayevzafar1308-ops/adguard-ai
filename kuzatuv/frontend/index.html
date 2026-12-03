@@ -1035,7 +1035,7 @@ function adCards(rows){
 }
 
 /* ============================ 4. РАССЛЕДОВАНИЕ ============================ */
-const NET = { list: null, min: '' };
+const NET = { list: null, min: '0.5' };  // слабые совпадения сетью не считаем
 const NT = { channel:['Канал','#0b5c7a'], domain:['Сайт','#b3322e'], tracker:['Счётчик сайта','#7b4fa0'], promo:['Промокод','#c27f16'], bot:['Бот','#2e7d4f'], phone_hash:['Телефон','#8a6d3b'], creative_group:['Та же картинка','#4a8fa8'], text_print:['Тот же текст','#9a9ca0'], legal_entity:['Юрлицо','#1d1f21'] };
 const ntColor = t => (NT[t] || ['', '#9a9ca0'])[1];
 const ntLabel = t => (NT[t] || [t])[0];

@@ -52,6 +52,8 @@ async def on_ad_flagged(session: AsyncSession, event: CloudEvent) -> None:
     if post_id is None:
         return
     await service.ingest_post(session, post_id)
+    if not await service.starts_network(session, post_id):
+        return
     cluster_id = await service.expand_and_cluster(session, post_id, red_post_ids={post_id})
     log.info("ad.flagged.v1 пост %s → кластер %s", post_id, cluster_id)
 
